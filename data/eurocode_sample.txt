@@ -1,0 +1,2 @@
+Eurocode 2 Annex J: Cracks > 0.3 mm in XD/XS environments require immediate repair. Use Sikadur-55 SLV epoxy, apply with injection ports, cure for 24 hours at 20°C.
+EN 1504-9: Corrosion repair involves abrasive blasting of rebar and applying Sika MonoTop mortar, cured for 72 hours.

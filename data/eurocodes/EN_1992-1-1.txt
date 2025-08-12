@@ -1,0 +1,2004 @@
+BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+SECTION 4 DURABILITY AND COVER TO REINFORCEMENT
+4.1 General
+(1)P A durable structure shall meet the requirements of serviceability, strength and stability
+throughout its design working life, without significant loss of utility or excessive unforeseen
+maintenance (for general requirements see also EN 1990).
+(2)P The required protection of the structure shall be established by considering its intended
+use, design working life (see EN 1990), maintenance programme and actions.
+(3)P The possible significance of direct and indirect actions, environmental conditions (4.2) and
+consequential effects shall be considered.
+Note: Examples include deformations due to creep and shrinkage (see 2.3.2).
+(4) Corrosion protection of steel reinforcement depends on density, quality and thickness of
+concrete cover (see 4.4) and cracking (see 7.3). The cover density and quality is achieved by
+controlling the maximum water/cement ratio and minimum cement content (see EN 206-1) and
+may be related to a minimum strength class of concrete.
+Note: Further information is given in Annex E.
+(5) Where metal fastenings are inspectable and replaceable, they may be used with protective
+coatings in exposed situations. Otherwise, they should be of corrosion resistant material.
+(6) Further requirements to those given in this Section should be considered for special
+situations (e.g. for structures of temporary or monumental nature, structures subjected to
+extreme or unusual actions etc.).
+4.2 Environmental conditions
+(1)P Exposure conditions are chemical and physical conditions to which the structure is
+exposed in addition to the mechanical actions.
+(2) Environmental conditions are classified according to Table 4.1, based on EN 206-1.
+(3) In addition to the conditions in Table 4.1, particular forms of aggressive or indirect action
+should be considered including:
+chemical attack, arising fron1 e.g.
+- the use of the building or the structure (storage of liquids, etc)
+- solutions of acids or sulfate salts (EN 206-1, ISO 9690)
+- chlorides contained in the concrete (EN 206-1)
+- alkali-aggregate reactions (EN 206-1, National Standards)
+physical attack, arising from e.g.
+- temperature change
+- abrasion (see 4.4.1.2 (13))
+- water penetration (EN 206-1).
+47BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+Table 4.1: Exposure classes related to environmental conditions in accordance
+with EN 206-1
+Class Description of the environment Informative examples where exposure classes
+designation may occur
+1 No risk of corrosion or attack
+For concrete without reinforcement or
+XO embedded metal: all exposures except where
+there is freeze/thaw, abrasion or chemical
+attack
+For concrete with reinforcement or embedded
+metal: very dry Concrete inside buildings with very low air humidity
+2 Corrosion induced by carbonation
+XCi Dry or permanently wet Concrete inside buildings with low air humidity
+Concrete permanently submerged in water
+XC2 Wet, rarely dry Concrete surfaces subject to long-term water
+contact
+Many foundations
+XC3 Moderate humidity Concrete inside buildings with moderate or high air
+humidity
+External concrete sheltered from rain
+XC4 Cyclic wet and dry Concrete surfaces subject to water contact, not
+within exposure class XC2
+3 Corrosion induced by chlorides
+XD1 Moderate humidity Concrete surfaces exposed to airborne chlorides
+XD2 Wet, rarely dry Swimming pools
+Concrete components exposed to industrial waters
+containing chlorides
+XD3 Cyclic wet and dry Parts of bridges exposed to spray containing
+chlorides
+Pavements
+Car park slabs
+4 Corrosion induced by chlorides from sea water
+XS1 Exposed to airborne salt but not in direct Structures near to or on the coast
+contact with sea water
+XS2 Permanently submerged Parts of marine structures
+XS3 Tidal, splash and spray zones Parts of marine structures
+5. Freeze/Thaw Attack
+XF1 Moderate water saturation, without de-icing Vertical concrete surfaces exposed to rain and
+agent freezing
+XF2 Moderate water saturation, with de-icing agent Vertical concrete surfaces of road structures
+exposed to freezing and airborne de-icing agents
+XF3 High water saturation, without de-icing agents Horizontal concrete surfaces exposed to rain and
+freezing
+XF4 High water saturation with de-icing agents or Road and bridge decks exposed to de-icing agents
+sea water Concrete sUliaces exposed to direct spray
+containing de-icing agents and freezing
+Splash zone of marine structures exposed to
+freezing
+6. Chemical attack
+XA1 Slightly aggressive chemical environment Natural soils and ground water
+according to EN 206-1, Table 2
+XA2 Moderately aggressive chemical environment Natural soils and ground water
+according to EN 206-1, Table 2
+XA3 Highly aggressive chemical environment Natural soils and ground water
+according to EN 206-1, Table 2
+48BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+Note: The composition of the concrete affects both the protection of the reinforcement and the resistance of the
+concrete to attack. Annex E gives indicative strength classes for the particular environmental exposure classes.
+This may lead to the choice of higher strength classes than required for the structural design. In such cases
+the value of should be associated with the higher strength in the calculation of minimum reinforcement and
+crack width control (see 7.3.2 -7.3.4).
+4.3 Requirements for durability
+(1)P In order to achieve the required design working life of the structure, adequate n1easures
+shall be taken to protect each structural element against the relevant environmental actions.
+(2)P The requirements for durability shall be included when considering the following:
+Structural conception,
+Material selection,
+Construction details,
+Execution,
+Quality Control,
+Inspection,
+Verifications,
+Special measures (e.g. use of stainless steel, coatings, cathodic protection).
+4.4 Methods of verification
+4.4.1 Concrete cover
+4.4.1.1 General
+(1)P The concrete cover is the distance between the surface of the reinforcement closest to the
+nearest concrete surface (including links and stirrups and surface reinforcement where
+relevant) and the nearest concrete surface.
+(2)P The nominal cover shall be specified on the drawings. It is defined as a minimum cover,
+Cmin (see 4.4.1.2), plus an allowance in design for deviation, ~Cdev (see 4.4.1.3):
+Cnom = Cmin + ~Cdev (4.1 )
+4.4.1.2 Minimum cover,
+Cmin
+(1)P Minimum concrete cover, Cmin, shall be provided in order to ensure:
+the safe transmission of bond forces (see also Sections 7 and 8)
+the protection of the steel against corrosion (durability)
+an adequate fire resistance (see EN 1992-1-2)
+(2)P The greater value for Cmin satisfying the requirements for both bond and environmental
+conditions shall be used.
+Cmin = max {Cmin,b; Cmin,dur + ~Cdur;y - ~Cdur,st - ~Cdur,add; 10 mm} (4.2)
+where:
+Cmin,b minimum cover due to bond requirement, see 4.4.1.2 (3)
+Cmin,dur minimum cover due to environmental conditions, see 4.4.1.2 (5)
+~Cdur,y additive safety element, see 4.4.1.2 (6)
+~Cdur,st reduction of minimum cover for use of stainless steel, see 4.4.1.2 (7)
+~Cdur,add reduction of minimum cover for use of additional protection, see 4.4.1.2 (8)
+49BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(3) In order to transmit bond forces safely and to ensure adequate compaction of the concrete,
+the minin~lum cover should not be less than Cmin,b given in table 4.2.
+Table 4.2: Minimum cover, Cmin,b, requirements with regard to bond
+Bond Requirement
+Arrangement of bars Minimum cover Cmin b*
+Separated Diameter of bar
+Bundled Equivalent diameter (¢n)(see 8.9.1)
+*. If the nominal maximum aggregate size is greater than 32 mm, Cmin b should be increased by 5 mm.
+Note: The values of Cmin,b for post-tensioned circular and rectangular ducts for bonded tendons, and pre
+tensioned tendons for use in a Country may be found in its National Annex. The recommended values for post
+tensioned ducts are:
+circular ducts: diameter
+rectangular ducts: greater of the smaller dimension or half the greater dimension
+There is no requirement for more than 80 mm for either circular or rectangular ducts.
+The recommended values for pre-tensioned tendon:
+1,5 x diameter of strand or plain wire
+2,5 x diameter of indented wire.
+(4) For prestressing tendons, the ~linimum cover of the anchorage should be provided in
+accordance with the appropriate European Technical Approval.
+(5) The minimum cover values for reinforcement and prestressing tendons in norn1al weight
+concrete taking account of the exposure classes and the structural classes is given by Cmin,dur.
+Note: Structural classification and values of Cmin,dur for use in a Country may be found in its National Annex.
+The recommended Structural Class (design working life of 50 years) is S4 for the indicative concrete strengths
+given in Annex E and the recommended modifications to the structural class is given in Table 4.3N. The
+recommended minimum Structural Class is S1.
+The recommended values of Cmin,dur are given in Table 4.4N (reinforcing steel) and Table 4.5N (prestressing
+steel).
+Table 4.3N: Recommended structural classification
+Structural Class
+Exposure Class according to Table 4.1
+Criterion
+XO XC1 XC2/XC3 XC4 XD1 XD2 I XS1 XD3/XS2/XS3
+Design Working Life of increase increase increase increase increase increase increase class
+100 years class by 2 class by 2 class by 2 class by 2 class by 2 class by 2 by 2
+Strength Class 1) L) ~ C30/37 ~ C30/37 ~ C35/45 ~ C40/50 ~ C40/50 ~ C40/50 ~ C45/55
+reduce reduce reduce reduce reduce reduce reduce class by
+class by 1 class by 1 class by 1 class by 1 class by 1 class by 1 1
+Member with slab reduce reduce reduce reduce reduce reduce reduce class by
+geometry class by 1 class by 1 class by 1 class by 1 class by 1 class by 1 1
+(position of reinforcement
+not affected by construction
+process)
+Special Quality reduce reduce reduce reduce reduce reduce reduce class by
+Control of the concrete class by 1 class by 1 class by 1 class by 1 class by 1 class by 1 1
+production ensured
+Notes to Table 4.3N
+1. The strength class and w/c ratio are considered to be related values. A special composition (type of
+cement, w/c value, fine fillers) with the intent to produce low permeability may be considered.
+2. The limit may be reduced by one strength class if air entrainment of more than 4% is applied.
+50BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+Table 4.4N: Values of minimum cover, Cmin,dur, requirements with regard to durability for
+reinforcement steel in accordance with EN 10080.
+Environmental Requirement for Cmin dur (mm)
+Structural Exposure Class according to Table 4.1
+I
+Class XO XC1 XC2/XC3 XC4 XD1 / X81 XD2/X82 XD3/X83
+I
+81 10 10 10 15 20 30
+82 10 10 15 20 25 30 35
+83 10 10 20 25 30 35 40
+84 10 15 25 30 35 40 45
+85 15 20 30 35 40 45 50
+86 20 25 35 40 45 50 55
+Table 4.5N: Values of minimum cover, Cmin,dun requirements with regard to durability for
+prestressing steel
+Environmental Requirement for Cmin dur (mm)
+I Structural Exposure Class according to Table 4.1
+Class H§- XC1 XC2/XC3 XC4 I XD1 / X81 XD2/X82 XD3/X83
+I
+81 15 20 I 25 30 35 40
+• 82 10 15 25 30 35 40 45
+83 10 20 30 35 40 45 50
+84 10 25 ;:$5 40 45 50 55
+85 15 30 40 45 50 55 60
+86 20 35 45 50 55 60 65
+(6) The concrete cover should be increased by the additive safety element b.Cdur,y.
+Note: The value of L\Cdur,y for use in a Country may be found in its National Annex. The recommended value is
+Omm.
+(7) Where stainless steel is used or where other special measures have been taken, the
+minimunl cover may be reduced by b.Cdur,st. For such situations the effects on all relevant
+material properties should be considered, including bond.
+Note: The value of L\Cdur,st for use in a Country may be found in its National Annex. The recommended value,
+without further specification, is 0 mm.
+(8) For concrete with additional protection (e.g. coating) the minimum cover may be reduced by
+b.Cdur ,add·
+Note: The value of L\Cdur,add for use in a Country may be found in its National Annex. The recommended value,
+without further specification, is 0 mm.
+(9) Where in-situ concrete is placed against other concrete elements (precast or in-situ) the
+minimum concrete cover of the reinforcement to the interface may be reduced to a value
+corresponding to the requirement for bond (see (3) above) provided that:
+the strength class of concrete is at least C25/30,
+the exposure tinle of the concrete surface to an outdoor environment is short « 28 days),
+- the interface has been roughened.
+(10) For unbonded tendons the cover should be provided in accordance with the European
+Technical Approval.
+(11) For uneven surfaces (e.g. exposed aggregate) the minimum cover should be increased by
+at least 5 mm.
+51BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(12) Where freeze/thaw or chelTlical attack on concrete (Classes XF and XA) is expected
+special attention should be given to the concrete composition (see EN 206-1 Section 6). Cover
+in accordance with 4.4 will normally be sufficient for such situations.
+(13) For concrete abrasion special attention should be given on the aggregate according to EN
+206-1. Optionally concrete abrasion may be allowed for by increasing the concrete cover
+(sacrificial layer). In that case the minimum cover should be increased by k1 for Abrasion
+Cmin
+Class XM 1, by k2 for XM2 and by k3 for XM3.
+Note: Abrasion Class XM1 means a moderate abrasion like for members of industrial sites frequented by
+vehicles with air tyres. Abrasion Class XM2 means a heavy abrasion like for members of industrial sites
+frequented by fork lifts with air or solid rubber tyres. Abrasion Class XM3 means an extreme abrasion like for
+members industrial sites frequented by fork lifts with elastomer or steel tyres or track vehicles.
+The values of k1' k2 and k3 for use in a Country may be found in its National Annex. The recommended values
+are 5 mm, 10 mm and 15 mm.
+4.4.1.3 Allowance in design for deviation
+(1)P To calculate the nOlTlinal cover, an addition to the ITlinimum cover shall be made in
+Cnom,
+design to allow for the deviation (L1Cdev). The required minimum cover shall be increased by the
+absolute value of the accepted negative deviation.
+Note: The value of L1Cdev for use in a Country may be found in its National Annex. The recommended value is
+10 mm.
+(2) For Buildings, ENV 13670-1 gives the acceptable deviation. This is normally also sufficient
+for other types of structures. It should be considered when choosing the value of nominal cover
+for design. The nominal value of cover for design should be used in the calculations and stated
+on the drawings, unless a value other than the nominal cover is specified (e.g. minimum value).
+(3) In certain situations, the accepted deviation and hence allowance, L1Cdev, may be reduced.
+Note: The reduction in ~Cdev in such circumstances for use in a Country may be found in its National Annex.
+The recommended values are:
+- where fabrication is subjected to a quality assurance system, in which the monitoring includes
+measurements of the concrete cover, the allowance in design for deviation L1Cdcv may be reduced:
+10 mm 2 L1Cdev 5 mm (4.3N)
+- where it can be assured that a very accurate measurement device is used for monitoring and non
+conforming members are rejected (e.g. precast elements), the allowance in design for deviation L1Cdcv
+may be reduced:
+10 mm 2 L1Cdcv 20 mm (4.4N)
+~(4) For concrete cast against uneven surfaces, the nominal cover should generally be
+increased by allowing larger deviations in design. Tile increase should comply with the
+~difference caused by the unevenness, but the nonlinal cover should be at least k1 nlm for@il
+concrete cast against prepared ground (including blinding) and k2 mm for concrete cast directly
+against soil. The cover to the reinforcement for any surface feature, such as ribbed finishes or
+exposed aggregate, should also be increased to take account of the uneven surface (see
+4.4.1.2 (11)).
+Note: The values of k1 and k2 for use in a Country may be found in its National Annex. The recommended
+values are 40 mm and 75 mm.
+52BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+SECTION 6 ULTIMATE LIMIT STATES (ULS)
+6.1 Bending with or without axial force
+(1)P This section applies to undisturbed regions of beanls, slabs and similar types of members
+for which sections remain approximately plane before and after loading. The discontinuity
+regions of beams and other members in which plane sections do not remain plane may be
+designed and detailed according to 6.5.
+(2)P When determining the ultinlate nl0nlent resistance of reinforced or prestressed concrete
+cross-sections, the following assumptions are made:
+- plane sections remain plane.
+the strain in bonded reinforcement or bonded prestressing tendons, whether in tension or
+in compression, is the same as that in the surrounding concrete.
+the tensile strength of the concrete is ignored.
+the stresses in the concrete in compression are derived from the design stress/strain
+relationship given in 3.1.7.
+the stresses in the reinforcing or prestressing steel are derived from the design curves in
+3.2 (Figure 3.8) and 3.3 (Figure 3.10).
+the initial strain in prestressing tendons is taken into account when assessing the
+stresses in the tendons.
+(3)P The cOrTlpressive strain in the concrete shall be limited to ccu2, or ccu3, depending on the
+stress-strain diagram used, see 3.1.7 and Table 3.1. The strains in the reinforcing steel and the
+prestressing steel shall be lin'dted to cud (where applicable); see 3.2.7 (2) and 3.3.6 (7)
+respectively.
+~ (4) For cross-sections loaded by the compression force it is necessary to assume the minimum
+=
+eccentricity, eo h/30 but not less than 20 mm where h is the depth of the section. @2]
+~(5) In parts of cross-sections which are subjected to approximately concentric loading (ed/h ~
+0,1), such as compression flanges of box girders, the mean compressive strain in that part of
+the section should be limited to cc2 (or cc3 if the bilinear relation of Figure 3.4 is used).@l]
+(6) The possible range of strain distributions is shown in Figure 6.1.
+(7) For prestressed members with permanently unbonded tendons see 5.10.8.
+(8) For external prestressing tendons the strain in the prestressing steel between two
+subsequent contact points (anchors or deviation saddles) is assumed to be constant. The strain
+in the prestressing steel is then equal to the initial strain, realised just after completion of the
+prestressing operation, increased by the strain resulting from the structural deformation
+between the contact areas considered. See also 5.10.
+83BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+• • • •• As2
+h
+--------9
+ce
+C$, Cp
+cc2 £Cu2
+(c3) (ccuJ
+c
+- reinforcing steel tension strain limit
+[]] - concrete compression strain limit
+@] -
+concrete pure compression strain limit
+Figure 6.1: Possible strain distributions in the ultimate limit state
+6.2 Shear
+6.2.1 General verification procedure
+(1)P For the verification of the shear resistance the following symbols are defined:
+VRd,c is the design shear resistance of the member without shear reinforcement.
+VRd,s is the design value of the shear force which can be sustained by the yielding shear
+reinforcement.
+VRd,max is the design value of the maximum shear force which can be sustained by the
+member, limited by crushing of the compression struts.
+In members with inclined chords the following additional values are defined (see Figure 6.2):
+Vccd is the design value of the shear component of the force in the compression area, in
+the case of an inclined compression chord.
+Vtd is the design value of the shear component of the force in the tensile reinforcenlent,
+in the case of an inclined tensile chord.
+Figure 6.2: Shear component for members with inclined chords
+84BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(2) The shear resistance of a member with shear reinforcement is equal to:
+(6.1 )
+(3) In regions of the member where VEd SVRd,c no calculated shear reinforcement is necessary.
+VEd is the design shear force in the section considered resulting from external loading and
+prestressing (bonded or unbonded).
+(4) When, on the basis of the design shear calculation, no shear reinforcement is required,
+minimum shear reinforcement should nevertheless be provided according to 9.2.2. The
+minimum shear reinforcement may be omitted in members such as slabs (solid, ribbed or
+hollow core slabs) where transverse redistribution of loads is possible. Minimum reinforcement
+may also be omitted in members of minor importance (e.g. lintels with span 2 m) which do not
+contribute significantly to the overall resistance and stability of the structure.
+(5) In regions where VEd > VRd,c according to Expression (6.2), sufficient shear reinforcement
+~ should be provided in order that VEd ~ VRd (see Expression (6.1 )).@j]
+(6) The sum of the design shear force and the contributions of the flanges, VEd Vccd - Vtd,
+should not exceed the permitted maximum value VRd,max (see 6.2.3), anywhere in the member.
+(7) The longitudinal tension reinforcement should be able to resist the additional tensile force
+caused by shear (see 6.2.3 (7)).
+(8) For members subject to predominantly uniformly distributed loading the design shear force
+need not to be checked at a distance less than d from the face of the support. Any shear
+reinforcement required should continue to the support. In addition it should be verified that the
+shear at the support does not exceed VRd,max (see also 6.2.2 (6) and 6.2.3 (8).
+(9) Where a load is applied near the bottom of a section, sufficient vertical reinforcement to
+carry the load to the top of the section should be provided in addition to any reinforcement
+required to resist shear.
+6.2.2 Members not requiring design shear reinforcement
+(1) The design value for the shear resistance VRd,c is given by:
+VRd,c = [CRd,ck(100 PI fck) 1/3 + k1 O"cp] bwd (6.2.a)
+with a minimum of
+VRd,C = (Vmin + k 0"cp) bwd (6.2.b)
+1
+where:
+fck is in MPa
+~2~0 ~
+k = 1 + 2,0 with d in mm
+PI = ~~002
+b d '
+w
+Asl is the area of the tensile reinforcement, which extends 2 (Ibd + d) beyond the
+section considered (see Figure 6.3).
+85BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+b is the smallest width of the cross-section in the tensile area [mm]
+w
+=
+O"cp NEd/Ac < 0,2 fed [MPa]
+NEd is the axial force in the cross-section due to loading or prestressing [in N] (NEd>O
+IEJ)for compression). The influence of imposed deformations on NEd may be ignored.@1)
+Ac is the area of concrete cross section [mm2
+]
+VRd,c is [N]
+Note: The values of CRd,c, Vmin and k1 for use in a Country may be found in its National Annex. The
+recommended value for CRd,c is 0,18Iyc, that for Vmin is given by Expression (6.3N) and that for k1 is 0,15.
+Vmin =0,035 k3/2 . fck 1/2 (6.3N)
+[E]
+section considered
+Figure 6.3: Definition of Asl in Expression (6.2)
+(2) In prestressed single span members without shear reinforcement, the shear resistance of
+the regions cracked in bending may be calculated using Expression (6.2a). In regions
+uncracked in bending (where the flexural tensile stress is smaller than f ,o,05/YC) the shear
+ctk
+resistance should be limited by the tensile strength of the concrete. In these regions the shear
+resistance is given by:
+VRd,c =
+-I s. b-w ~
+( fctd
+)2
++ a'O"Cpfctd (6.4)
+where
+I is the second moment of area
+is the width of the cross-section at the centroidal axis, allowing for the presence of
+ducts in accordance with Expressions (6.16) and (6.17)
+s
+is the first moment of area above and about the centroidal axis
+a, Ixllpt2 ~ 1,0 for pretensioned tendons
+= 1,0 for other types of prestressing
+Ix is the distance of section considered from the starting pOint of the transmission
+length
+Ipt2 is the upper bound value of the transmission length of the prestressing element
+according to Expression (8.18).
+O-cp is the concrete compressive stress at the centroidal axis due to axial loading
+and/or prestressing (O"cP = NEd /Ac in MPa, NEd> 0 in compression)
+For cross-sections where the width varies over the height, the maximum principal stress may
+occur on an axis other than the centroidal axis. In such a case the minimum value of the shear
+resistance should be found by calculating VRd,c at various axes in the cross-section.
+86BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(3) The calculation of the shear resistance according to Expression (6.4) is not required for
+cross-sections that are nearer to the support than the point which is the intersection of the
+elastic centroidal axis and a line inclined from the inner edge of the support at an angle of 45°.
+(4) For the general case of members subjected to a bending moment and an axial force, which
+can be shown to be uncracked in flexure at the ULS, reference is made to 12.6.3.
+(S) For the design of the longitudinal reinforcement, in the region cracked in flexure, the MEd -
+line should be shifted over a distance 81 = d in the unfavourable direction (see 9.2.1.3 (2)).
+(6) For members with loads applied on the upper side within a distance 0,5d::; 8v::; 2d from
+the edge of a support (or centre of bearing where flexible bearings are used), the contribution
+=
+of this load to the shear force V Ed may be multiplied by p 8v /2.d. This reduction may be
+applied for checking VRd,c in Expression (6.2.a). This is only valid provided that the
+longitudinal reinforcement is fully anchored at the support. For 8v O,Sd the value 8v = 0,5d
+should be used.
+p,
+The shear force VEd, calculated without reduction by should however always satisfy the
+condition
+(6.5)
+where v is a strength reduction factor for concrete cracked in shear
+Note: The value vfor use in a Country may be found in its National Annex. The recommended value follows
+from:
+v = 0,6[1- (fCk in MPa) (6.6N)
+2S0
+8v
+(a) Beam with direct support (b) Corbel
+Figure 6.4: Loads near supports
+(7) Beams with loads near to supports and corbels may alternatively be designed with strut and
+tie models. For this alternative, reference is made to 6.S.
+87BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+6.2.3 Members requiring design shear reinforcement
+(1) The design of members with shear reinforcement is based on a truss model (Figure 6.5).
+Limiting values for the angle B of the inclined struts in the web are given in 6.2.3 (2).
+In Figure 6.5 the following notations are shown:
+a is the angle between shear reinforcement and the beam axis perpendicular to the
+shear force (measured positive as shown in Figure 6.5)
+B is the angle between the concrete compression strut and the beam axis
+perpendicular to the shear force
+Ftd is the design value of the tensile force in the longitudinal reinforcement
+Fed is the design value of the concrete compression force in the direction of the
+longitudinal member axis.
+b is the minimum width between tension and compression chords
+w
+z is the inner lever arm, for a member with constant depth, corresponding to the
+bending moment in the element under consideration. In the shear analysis of
+reinforced concrete without axial force, the approximate value z = O,9d may normally
+be used.
+In elements with inclined prestressing tendons, longitudinal reinforcement at the tensile chord
+~ should be provided to carry the longitudinal tensile force due to shear defined in (7).@11
+V( cot () - cota)
+~M
+z = O.9d ~ t J
+V
+[gJ - [QJ -
+~ - compression chord, [[] - struts, tensile chord, shear reinforcement
+Figure 6.5: Truss model and notation for shear reinforced members
+e
+(2) The angle should be limited.
+Note: The limiting values of cotB for use in a Country may be found in its National Annex. The recommended
+limits are given in Expression (6.7N).
+1 :::; cotB:::; 2,5 (6.7N)
+88BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(3) For members with vertical shear reinforcement, the shear resistance, V is the smaller
+Rd
+value of:
+e
+Asw Z fYWd cot (6.8)
+s
+Note: If Expression (6.10) is used the value of fywd should be reduced to 0,8 fyWk in Expression (6.8)
+and
+VRd,max = acw b w Z V1 fCd/(Cote + tane) (6.9)
+where:
+Asw is the cross-sectional area of the shear rei nforcement
+s is the spacing of the stirrups
+fywd is the design yield strength of the shear reinforcement
+V1 is a strength reduction factor for concrete cracked in shear
+acw is a coefficient taking account of the state of the stress in the compression chord
+Note 1: The value of V1 andacw for use in a Country may be found in its National Annex. The recommended
+value of V1 is v(see Expression (6.6N)).
+Note 2: If the design stress of the shear reinforcement is below 80% of the characteristic yield stress fyk. V1
+may be taken as:
+V1 = 0,6 for fek :::; 60 MPa (6.10.aN)
+V1 = 0,9 - fek 1200 > 0,5 for fek ;::: 60 MPa (6.10.bN)
+Note 3: The recommended value of a is as follows:
+ew
+1 for non-prestressed struc°tur es
+(1 + Cfep/fed) for < Cfep ::::; 0,25 fed (6.11.aN)
+1,25 for 0,25 fed < Cfep 0,5 fed (6.11.bN)
+(1 - Cfcp/fed) for 0,5 fed < Cfep < 1,0 fed (6.11.cN)
+where:
+Cf ep is the mean compressive stress, measured positive, in the concrete due to the design axial force.
+This should be obtained by averaging it over the concrete section taking account of the reinforcement.
+The value of CTep need not be calculated at a distance less than 0.5d cot e from the edge of the support.
+Note 4: The maximum effective cross-sectional area of the shear reinforcement, Asw.max, for cote =1 is given
+by:
+(6.12)
+(4) For members with inclined shear reinforcement, the shear resistance is the smaller value of
+V = Asw zf (cote+cota)sina (6.13)
+Rd,s s YWd
+and
+(6.14)
+Note: The maximum effective shear reinforcement, Asw,max for cote =1 follows from:
+(6.15)
+89BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(5) In regions where there is no discontinuity of V Illi> (e.g. for uniformly distributed loading
+Ed
+applied at the top) the shear reinforcement in any length increment 1= z( cote) may be
+calculated using the smallest value of VEd in the increment.
+(6) Where the web contains grouted metal ducts with a diameter ¢ > b /8 the shear
+w
+resistance VRd,max should be calculated on the basis of a nominal web thickness given by:
+bw,nom = bw - 0,5L¢ (6.16)
+where ¢ is the outer diameter of the duct and L¢ is determined for the most unfavourable
+level.
+For grouted metal ducts with ¢ bw 18, bw,nom = bw
+For non-grouted ducts, grouted plastic ducts and unbonded tendons the nominal web thickness
+is:
+bw,nom = bw - 1, 2 L¢ (6.17)
+The value 1,2 in Expression (6.17) is introduced to take account of splitting of the concrete
+struts due to transverse tension. If adequate transverse reinforcement is provided this value
+may be reduced to 1,0.
+(7) The additional tensile force, f1F in the longitudinal reinforcement due to shear V may be
+td, Ed
+calculated from:
+f1F = 0,5 V (cot e - cot a ) (6.18)
+td Ed
+(MEd/z) + f1F should be taken not greater than MEd,max/z, where MEd,max is the maximum
+td
+moment along the beam.
+(8) For members with loads applied on the upper side within a distance 0,5d 8v ~ 2,Od the
+=
+contribution of this load to the shear force V Ed may be reduced by f3 8v /2d.
+The shear force V Ed, calculated in this way, should satisfy the condition
+(6.19)
+where Asw.fYWd is the resistance of the shear reinforcement crossing the inclined shear crack
+between the loaded areas (see Figure 6.6). Only the shear reinforcement within the central
+0,75 8v should be taken into account. The reduction by fJshould only be applied for
+calculating the shear reinforcement. It is only valid provided that the longitudinal
+reinforcement is fully anchored at the support.
+..
+O.758J,
+:r-\---1-,
+I I
+I I
+I
+'a
+I
+I
+av
+..
+~. ~,~
+Figure 6.6: Shear reinforcement in short shear spans with direct strut action
+90BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+For a < O,5d the value a = O,5d should be used.
+v v
+p,
+~ The value VEd calculated without reduction by should however always be less than
+VRd,max, see Expression (6.9).@il
+~ 6.2.4 Shear between web and flanges @il
+(1) The shear strength of the flange may be calculated by considering the flange as a system
+of compressive struts combined with ties in the form of tensile reinforcement.
+(2) A minimum amount of longitudinal reinforcement should be provided, as specified in 9.3.1.
+(3) The longitudinal shear stress, at the junction between one side of a flange and the web
+VEd,
+is determined by the change of the normal (longitudinal) force in the part of the flange
+considered, according to:
+(6.20)
+where:
+hf is the thickness of flange at the junctions
+l!X is the length under consideration, see Figure 6.7
+l!Fd is the change of the normal force in the flange over the length ~X.
+~ A
+A
+[6J -
+compressive struts - longitudinal bar anchored beyond this projected paint
+(see 6.2.4 (7))
+Figure 6.7: Notations for the connection between flange and web
+The maximum value that may be assumed for l!X is half the distance between the section
+where the moment is 0 and the section where the moment is maximum. Where point loads are
+applied the length l!X should not exceed the distance between point loads.
+(4) The transverse reinforcement per unit length AstlSf may be determined as follows:
+(6.21 )
+91BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+To prevent crushing of the compression struts in the flange, the following condition should be
+satisfied:
+VEd:::; Vfcd sin Of COSOf (6.22)
+Note: The permitted range of the values for cot a f for use in a country may be found in its National Annex.
+The recommended values in the absence of more rigorous calculation are:
+a
+1,0 ~ cot f 2,0 for compression flanges (450 ~af 26,5°)
+1,0 cot a f 1,25 for tension flanges (450 2 38,6°)
+(5) In the case of combined shear between the flange and the web, and transverse bending,
+the area of steel should be the greater than that given by Expression (6.21) or half that given by
+Expression (6.21) plus that required for transverse bending.
+(6) If VEd is less than or equal to kfctd no extra reinforcement above that for flexure is required.
+Note: The value of k for use in a Country may be found in its National Annex. The recommended value is 0,4.
+(7) Longitudinal tension reinforcement in the flange should be anchored beyond the strut
+required to transmit the force back to the web at the section where this reinforcement is
+required (See Section (A - A) of Figure 6.7).
+6.2.5 Shear at the interface between concrete cast at different times
+(1) In addition to the requirements of 6.2.1- 6.2.4 the shear stress at the interface between
+concrete cast at different times should also satisfy the following:
+(6.23)
+is the design value of the shear stress in the interface and is given by:
+VEdi
+(6.24)
+where:
+II
+is the ratio of the longitudinal force in the new concrete area and the total
+longitudinal force either in the compression or tension zone, both calculated for the
+section considered
+VEd is the transverse shear force
+z is the lever arm of composite section
+bi is the width of the interface (see Figure 6.8)
+is the design shear resistance at the interface and is given by:
+VRdi
+VRdi = c fetd + fl ()n + p fyd (fl sin a + cos a) $ 0,5 v fed (6.25)
+where:
+c and fl are factors which depend on the roughness of the interface (see (2))
+f is as defined in 3.1.6 (2)P
+ctd
+stress per unit area caused by the minimum external normal force across the
+()n
+inteliace that can act simultaneously with the shear force, positive for
+compression, such that ()n < 0,6 fed, and negative for tension. When ()n is tensile c
+fctd should be taken as O.
+p = As I Ai
+92BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+Figure 6.8: Examples of interfaces
+As is the area of reinforcement crossing the interface, including ordinary shear
+reinforcement (if any), with adequate anchorage at both sides of the interface.
+Ai is the area of the joint
+a is defined in Figure 6.9, and should be limited by 45° ::; a::; 90°
+v is a strength reduction factor (see 6.2.2 (6))
+[KJ - [gJ -
+new concrete, ~ - old concrete, anchorage
+Figure 6.9: Indented construction joint
+(2) In the absence of more detailed information surfaces may be classified as very smooth,
+smooth, rough or indented, with the following examples:
+1E1)- Very smooth: a surface cast against steel, plastic or specially prepared wooden moulds:
+= =
+c 0,025 to 0,10 and Jl 0,5
+Smooth: a slipformed or extruded surface, or a free surface left without further treatment
+after vibration: c = 0,20 and Jl = 0,6
+Rough: a surface with at least 3 mm roughness at about 40 mm spacing, achieved by
+raking, exposing of aggregate or other methods giving an equivalent behaviour: c = 0,40
+and Jl = 0,7@11
+= =
+Indented: a surface with indentations complying with Figure 6.9: c 0,50 and J-l 0,9
+(3) A stepped distribution of the transverse reinforcement may be used, as indicated in Figure
+6.10. Where the connection between the two different concretes is ensured by reinforcement
+93BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(beams with lattice girders), the steel contribution to may be taken as the resultant of the
+VRdi
+forces taken from each of the diagonals provided that 45° ~ a::; 135°.
+(4) The longitudinal shear resistance of grouted joints between slab or wall elements may be
+calculated according to 6.2.5 (1). However in cases where the joint can be significantly cracked,
+c should be taken as 0 for smooth and rough joints and 0,5 for indented joints (see also 10.9.3
+(12) ).
+(5) Under fatigue or dynamic loads, the values for c in 6.2.5 (1) should be halved.
+t
+t t t t t t t t t t t t t t t t t t t t t t t t t t t t
+IIIIIIIIIIIIIIIII!
+P fYd (JL sin a + qos a)
+Figure 6.10: Shear diagram representing the required interface reinforcement
+6.3 Torsion
+6.3.1 General
+(1)P Where the static equilibrium of a structure depends on the torsional resistance of
+elements of the structure, a full torsional design covering both ultimate and serviceability limit
+states shall be made.
+(2) Where, in statically indeterminate structures, torsion arises from consideration of
+compatibility only, and the structure is not dependent on the torsional resistance for its stability,
+then it will normally be unnecessary to consider torsion at the ultimate limit state. In such cases
+a minimum reinforcement, given in Sections 7.3 and 9.2, in the form of stirrups and longitudinal
+bars should be provided in order to prevent excessive cracking.
+(3) The torsional resistance of a section may be calculated on the basis of a thin-walled closed
+section, in which equilibrium is satisfied by a closed shear flow. Solid sections may be modelled
+by equivalent thin-walled sections. Complex shapes, such as T -sections, may be divided into a
+series of sub-sections, each of which is modelled as an equivalent thin-walled section, and the
+total torsional resistance taken as the sum of the capacities of the individual elements.
+(4) The distribution of the acting torsional moments over the sub-sections should be in
+proportion to their uncracked torsional stiffnesses. For non-solid sections the equivalent wall
+thickness should not exceed the actual wall thickness.
+(5) Each sub-section may be designed separately.
+94BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+6.3.2 Design procedure
+(1) The shear stress in a wall of a section subject to a pure torsional moment may be
+calculated from:
+,t = (6.26)
+Tt f' 2A
+,1 e,1
+k
+The shear force VEd,i in a wall i due to torsion is given by:
+(6.27)
+where
+TEd is the applied design torsion (see Figure 6.11)
+- centre-line
+[[] - outer edge of effective cross
+section, circumference u,
+[gJ -
+cover
+Figure 6.11: Notations and definitions used in Section 6.3
+Ak is the area enclosed by the centre-lines of the connecting walls, including inner
+hollow areas.
+is the torsional shear stress in wall i
+Tt,i
+tef,i is the effective wall thickness. It may be taken as Alu, but should not be taken as
+less than twice the distance between edge and centre of the longitudinal
+reinforcement. For hollow sections the real thickness is an upper limit
+A is the total area of the cross-section within the outer circumference, including inner
+hollow areas
+u is the outer circumference of the cross-section
+Zi is the side length of wall i defined by the distance between the
+intersection points with the adjacent walls
+(2) The effects of torsion and shear for both hollow and solid members may be superimposed,
+assuming the same value for the strut inclination O. The limits for 0 given in 6.2.3 (2) are also
+fully applicable for the case of combined shear and torsion.
+The nlaximum bearing capacity of a member loaded in shear and torsion follows from 6.3.2 (4).
+(3) The required cross-sectional area of the longitudinal reinforcement for torsion LAsl may be
+calculated from Expression (6.28):
+95BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+IAs'
+fYd
+(6.28)
+Uk
+where
+is the perimeter of the area Ak
+Uk
+fyd is the design yield stress of the longitudinal reinforcement Asl
+e
+is the angle of cOrTlpression struts (see Figure 6.5).
+In compressive chords, the longitudinal reinforcement nlay be reduced in proportion to the
+available compressive force. In tensile chords the longitudinal reinforcement for torsion should
+be added to the other reinforcement. The longitudinal reinforcement should generally be
+distributed over the length of side, Zj, but for smaller sections it may be concentrated at the ends
+of this length.
+(4) The maximum resistance of a member subjected to torsion and shear is limited by the
+capacity of the concrete struts. In order not to exceed this resistance the following condition
+should be satisfied:
+(6.29)
+where:
+is the design torsional moment
+TEd
+V is the design transverse force
+Ed
+is the design torsional resistance moment according to
+TRd,max
+(6.30)
+~ where v follows from 6.2.2 (6) and a cw from Expression (6.9) @1]
+is the maximum design shear resistance according to Expressions (6.9) or
+VRd,max
+(6.14). In solid cross sections the full width of the web may be used to determine
+VRd,max
+(5) For approximately rectangular solid sections only minimum reinforcement is required (see
+9.2.1.1) provided that the following condition is satisfied:
+(6.31)
+where
+=
+TRd,c is the torsional cracking moment, which may be deterrTlined by setting Tt,i f ctd
+follows from Expression (6.2)
+VRd,c
+6.3.3 Warping torsion
+(1) For closed thin-walled sections and solid sections, warping torsion may normally be
+ignored.
+(2) In open thin walled members it may be necessary to consider warping torsion. For very
+slender cross-sections the calculation should be carried out on the basis of a beam-grid model
+and for other cases on the basis of a truss model. In all cases the design should be carried out
+according to the design rules for bending and longitudinal normal force, and for shear.
+96BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+6.4 Punching
+6.4.1 General
+(1)P The rules in this Section complement those given in 6.2 and cover punching shear in solid
+slabs, waffle slabs with solid areas over columns, and foundations.
+(2)P Punching shear can result from a concentrated load or reaction acting on a relatively small
+area, called the loaded area A of a slab or a foundation.
+10ad
+(3) An appropriate verification model for checking punching failure at the ultimate limit state is
+shown in Figure 6.12.
+fJ = arctan (1/2) ~ . - . -. -. _. _. -;--. -' -. _. -_.-
+[KJ -
+basic control
+= 26,6°
+section
+a) Section
+-----------------:::=======:-----------------'
+[ID -
+basic control area Acont
+[gJ -
+basic control perimeter, U1
+[QJ -
+loaded area A
+10ad
+(cont further control perimeter
+---_
+.....
+b) Plan
+Figure 6.12: Verification model for punching shear at the ultimate limit state
+(4) The shear resistance should be checked at the face of the column and at the basic control
+perimeter U1. If shear reinforcenlent is required a further perimeter Uout,ef should be found where
+shear reinforcenlent is no longer required.
+97BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(5) The rules given in 6.4 are principally formulated for the case of uniformly distributed
+loading. In special cases, such as footings, the load within the control perimeter adds to the
+resistance of the structural system, and may be subtracted when deterlTlining the design
+punching shear stress.
+6.4.2 Load distribution and basic control perimeter
+(1) The basic control perimeter U1 may normally be taken to be at a distance 2,Od from the
+loaded area and should be constructed so as to minilTlise its length (see Figure 6.13).
+The effective depth of the slab is assumed constant and may normally be taken as:
+(6.32)
+where d
+y
+and dz are the effective depths of the reinforcement in two orthogonal directions.
+2d 2d
+1' .... - - - .... "
+I \/U1
+I \
+/ 2d I \
+I \
+,
+bz
+\
+\ ,
+..... -_ .... '" / \ .... -- - - -" I \ ,---------"
+Figure 6.13: Typical basic control perimeters around loaded areas
+(2) Control perimeters at a distance less than 2d should be considered where the concentrated
+force is opposed by a high pressure (e.g. soil pressure on a base), or by the effects of a load or
+reaction within a distance 2d of the periphery of area of application of the force.
+(3) For loaded areas situated near openings, if the shortest distance between the perimeter of
+the loaded area and the edge of the opening does not exceed 6d, that part of the control
+perimeter contained between two tangents drawn to the outline of the opening from the centre
+of the loaded area is considered to be ineffective (see Figure 6.14).
+t"
+~~
+f ' - <!E 6 d
+: I
+I
+I
+I
+[AJ -
+\ opening
+..... - - - __ ;I'
+Figure 6.14: Control perimeter near an opening
+(4) For a loaded area situated near an edge or a corner, the control perimeter should be taken
+as shown in Figure 6.15, if this gives a perimeter (excluding the unsupported edges) smaller
+98BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+than that obtained from (1) and (2) above.
+------:}d
+,
+I 2d
+~ I
+:--U1 I /
+, I--U1 - - - -I- - "'--/----'-
+----w 2d
+I
+-_ I
+- - - - ....
+.".
+2d
+Figure 6.15: Basic control perimeters for loaded areas close to or at edge or corner
+(5) For loaded areas situated near an edge or corner, i.e. at a distance smaller than d, special
+edge reinforcement should always be provided, see 9.3.1.4.
+(6) The control section is that which follows the control perimeter and extends over the
+effective depth d. For slabs of constant depth, the control section is perpendicular to the middle
+plane of the slab. For slabs or footings of variable depth other than step footings, the effective
+depth may be assumed to be the depth at the perimeter of the loaded area as shown in Figure
+6.16.
+~ - loaded area
+d
+(} ~ arctan (1/2)
+Figure 6.16: Depth of control section in a footing with variable depth
+(7) Further perimeters, Ui, inside and outside the basic control area should have the same
+shape as the basic control perimeter.
+(8) For slabs with circular column heads for which IH < 2hH (see Figure 6.17) a check of the
+punching shear stresses according to 6.4.3 is only required on the control section outside the
+column head. The distance of this section from the centroid of the column (cant may be taken as:
+=
+(cant 2d + IH + O,5c (6.33)
+where:
+IH is the distance from the column face to the edge of the column head
+c is the diameter of a circular column
+99BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+~: ~'l;:;:::/:::;=[K]
+"'--:= r==:::ii!'==r==;:rco==;nt ,......-: ==r=i:
+;::::=rco::;::=nt
+r' -. ,[
+'_~~ _:~ _(l_7=_· l--l-~H
+h:[
+__•_ : [KJ _
+basic control section
+I I
+B= arctan (1/2 I I I I
+I I
+= 26,6° I I - loaded area A'oad
+Figure 6.17: Slab with enlarged column head where IH < 2,0 hH
+For a rectangular column with a rectangular head with IH < 2,OhH (see Figure 6.17) and overall
+= =
+dinlensions 11 and 12 (/1 C1 + 2/H1, 12 C2 + 2/H2, 11 :::; h), the value (cont may be taken as the lesser
+of:
+M
+(cont - 2d + 0,56 (6.34)
+and
+(cant = 2d + 0,69 11 (6.35)
+(9) For slabs with enlarged column heads where IH > 2hH (see Figure 6.18) control sections
+both within the head and in the slab should be checked.
+(10) The provisions of 6.4.2 and 6.4.3 also apply for checks within the colunln head with d
+taken as dH according to Figure 6.18.
+(11) For circular columns the distances from the centroid of the column to the control sections
+in Figure 6.18 may be taken as:
+=
+(cant,ext IH + 2d + 0,5c (6.36)
+(cant,int = 2(d + h H) +O,5c (6.37)
+(conl,ext (cont,ext
+~
+r
+~,~
+I- (cont,int (cont,int -I
+I'
+d I!I d
+I ~ I
+I ~ I
+hH I ~ r
+[2SJ -
+basic control
+B
+sections for
+circular columns
+Ie
+= 26,6°1
+[ID -
+loaded area A
+10ad
+Figure 6.18: Slab with enlarged column head where I§) IH ;::: 2h @Z1 @il
+H
+100BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+6.4.3 Punching shear calculation
+(1)P The design procedure for punching shear is based on checks at the face of the column
+and at the basic control perimeter U1. If shear reinforcement is required a further perimeter Uout,ef
+(see figure 6.22) should be found where shear reinforcement is no longer required. The
+following design shear stresses (MPa) along the control sections, are defined:
+is the design value of the punching shear resistance of a slab without punching shear
+VRd,c
+reinforcement along the control section considered.
+is the design value of the punching shear resistance of a slab with punching shear
+VRd,cs
+reinforcement along the control section considered.
+is the design value of the maximum punching shear resistance along the control
+VRd,max
+section considered.
+(2) The following checks should be carried out:
+(a) At the column perimeter, or the perimeter of the loaded area, the maximum punching
+shear stress should not be exceeded:
+(b) Punching shear reinforcement is not necessary if:
+(c) Where exceeds the value for the control section considered, punching shear
+VEd VRd,c
+reinforcement should be provided according to 6.4.5.
+(3) Where the support reaction is eccentric with regard to the control perimeter, the maximum
+shear stress should be taken as:
+(6.38)
+where
+d is the mean effective depth of the slab, which may be taken as (d y + d z )/2 where:
+d y, d z is the effective depths in the y- and z- directions of the control section
+Uj is the length of the control perimeter being considered
+{3 is given by:
+f3 = 1 + k MEd • ~ (6.39)
+V ~
+Ed
+where
+U1 is the length of the basic control perimeter
+k is a coefficient dependent on the ratio between the column dimensions C1 and C2: its
+value is a function of the proportions of the unbalanced moment transmitted by
+uneven shear and by bending and torsion (see Table 6.1).
+W corresponds to a distribution of shear as illustrated in Figure 6.19 and is a function of
+1
+the basic control perimeter U1:
+(6.40)
+101BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+dl is a length increment of the perimeter
+e is the distance of dl from the axis about which the moment M acts
+Ed
+Table 6.1: Values of k for rectangular loaded areas
+k
+Figure 6.19: Shear distribution due to an unbalanced moment at a slab-internal
+column connection
+For a rectangular column:
+2
+W =.£L + CC + 4c d + 16d2 + 2mJc (6.41 )
+1 2 1 2 2 1
+where:
+C1 is the column dimension parallel to the eccentricity of the load
+C2 is the column dimension perpendicular to the eccentricity of the load
+For internal circular columns f3 follows from:
+e
+f3 = 1 + O,6n - (6.42)
+D+4d
+where 0 is the diameter of the circular column
+~ e is the eccentricity of the applied load e = MEd / VEd @il
+For an internal rectangular column where the loading is eccentric to both axes, the following
+approximate expression for f3 may be used:
+l: : J l
+~J
+p = 1 + 1,8 + (6.43)
+where:
+e y and ez are the eccentricities MEd/VEd along y and z axes respectively
+by and b is the dimensions of the control perimeter (see Figure 6.13)
+z
+Note: ey results from a moment about the z axis and e
+z
+from a moment about the yaxis.
+(4) For edge column connections, where the eccentricity perpendicular to the slab edge
+(resulting from a moment about an axis parallel to the slab edge) is toward the interior and there
+is no eccentricity parallel to the edge, the punching force may be considered to be uniformly
+distributed along the control perimeter U1* as shown in Figure 6.20(a).
+102BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+:::; 1,5d
+\
+r~51'_'
+2d IC2 ~:::;1,5d
+~:::;O,5C2
+U1* I 2d
+Y
+I 2d
+:::; 1,5d
+2d
+:::;O,5c1
+a) edge column b) corner column
+Figure 6.20: Reduced basic control perimeter U1*
+Where there are eccentricities in both orthogonal directions, f3 may be determined using the
+following expression:
+(6.44)
+where:
+U1 is the basic control perimeter (see Figure 6.15)
+U1* is the reduced basic control perimeter (see Figure 6.20(a))
+e is the eccentricity parallel to the slab edge resulting from a moment about an axis
+par
+perpendicular to the slab edge.
+k may be determined from Table 6.1 with the ratio c1/c2 replaced by c1/2c2
+W 1 is calculated for the basic control perimeter U1 (see Figure 6.13).
+For a rectangular column as shown in Figure 6.20(a):
+(6.45)
+If the eccentricity perpendicular to the slab edge is not toward the interior, Expression (6.39)
+applies. When calculating W 1 ~ the distance e should be measured from the centroid axis
+of the control perimeter.@j]
+(5) For corner column connections, where the eccentricity is toward the interior of the slab, it is
+assumed that the punching force is uniformly distributed along the reduced control perimeter
+U1*, as defined in Figure 6.20(b). The fj-value may then be considered as:
+(J (6.46)
+If the eccentricity is toward the exterior, Expression (6.39) applies.
+103BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(6) For structures where the lateral stability does not depend on frame action between the
+slabs and the columns, and where the adjacent spans do not differ in length by more than 25%,
+approximate values for p may be used.
+Note:• V.al ues of j3for use in a Country may be found in its National Annex. Recommended values are given in
+Figure 6.21 N.
+Il£]
+- _._._._._._._ ... _. .. _._._.
+p= 1,5
+~ -internal column
+- edge column
+I
+;[[] ![K]
+-~.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-~.-.-.-.-.-.-.-
+i
+~ p=1,4 p=1,15
+~
+I •
+• I
+• I
+I •
+- corner column @1]
+p
+Figure 6.21N: Recommended values for
+(7) Where a concentrated load is applied close to a flat slab column support the shear force
+reduction according to 6.2.2 (6) and 6.2.3 (8) respectively is not valid and should not be
+included.
+(8) The punching shear force V in a foundation slab may be reduced due to the favourable
+Ed
+action of the soil pressure.
+(9) The vertical component V resulting from inclined prestressing tendons crossing the
+pd
+control section may be taken into account as a favourable action where relevant.
+6.4.4 Punching shear resistance of slabs and column bases without shear reinforcement
+(1) The punching shear resistance of a slab should be assessed for the basic control section
+according to 6.4.2. The design punching shear resistance [MPa] may be calculated as follows:
+(6.47)
+where:
+fck is in MPa
+1 + ~2~0 s: 2,0 d in mm
+Ply, Plz relate to the bonded tension steel in y- and z- directions respectively. The values
+Ply and Plz should be calculated as mean values taking into account a slab width
+104BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+equal to the column width plus 3d each side.
+O"cp = (O"cy + O"cz)/2
+where
+O"cy, O"cz are the normal concrete stresses in the critical section in y- and z-
+directions (MPa, positive if compression):
+N
+O"cy =~ and
+'Acy Acz
+N Edy, N Edz are the longitudinal forces across the full bay for internal columns and the
+longitudinal force across the control section for edge columns. The force
+may be from a load or prestressing action.
+Ac is the area of concrete according to the definition of NEd
+Note: The values of CRd,c, Vmin and k1 for use in a Country may be found in its National Annex. The
+recommended value for CRd,c is 0,18/ Yc, for Vmin is given by Expression (6.3N) and that for k1 is 0,1.
+(2) The punching resistance of colurnn bases should be verified at control perimeters within 2d
+from the periphery of the column.
+For concentric loading the net applied force is
+VEd,red = VEd - ~ VEd (6.48)
+where:
+V is the applied shear force
+Ed
+~ V Ed is the net upward force within the control perimeter considered i.e. upward
+pressure from soil minus self weight of base.
+VEd = VEd,red/ud (6.49)
+2%
+~ VRd = CRd,ck(1 00 JlfCk )1/3 X 2d / a?:. v min X @il (6.50)
+where
+a is the distance from the periphery of the column to the control perimeter considered
+CRd,c is defined in 6.4.4(1)
+Vmin is defined in 6.4.4(1)
+k is defined in 6.4.4(1)
+For eccentric loading
+[1
+V Ed = VEd,red + k _..........-u_ (6.51)
+ud
+VEd,redW
+Where k is defined in 6.4.3 (3) or 6.4.3 (4) as appropriate and W is sirnilar to W1 but for
+perimeter u.
+6.4.5 Punching shear resistance of slabs and column bases with shear reinforcement
+(1) Where shear reinforcement is required it should be calculated in accordance with
+Expression (6.52):
+VRd,cs = 0,75 VRd,c + 1,5 (d/s r) Asw fywd,ef (1/(U1d)) sina (6.52)
+105BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+where
+Asw is the area of one perimeter of shear reinforcement around the column [mm2 ]
+Sr is the radial spacing of perimeters of shear reinforcement [mm]
+fywd,ef is the effective design strength of the punching shear reinforcement, according to
+=
+fywd,ef 250 + 0,25 d::; fywd [MPa]
+d is the mean of the effective depths in the orthogonal directions [mm]
+a is the angle between the shear reinforcement and the plane of the slab
+If a single line of bent-down bars is provided, then the ratio d/s in Expression (6.52) may be
+r
+given the value 0,67.
+(2) Detailing requirements for punching shear reinforcement are given in 9.4.3.
+(3) Adjacent to the colunln the punching shear resistance is limited to a maxinlum of:
+j3V
+V Ed = - U - o d E : d : ; V Rd ' m ax (6.53)
+where
+=
+Uo for an interior column [§) Uo enclosing nlinimum periphery [mm] @2]
+=
+for an edge column Uo C2 + 3d:::;; C2 + 2C1 [mm]
+for a corner column Uo = 3d::; C1 + C2 [mm]
+C1, C2 are the column dimensions as shown in Figure 6.20
+[§) Texts deleted @2]
+j3 see 6.4.3 (3), (4) and (5)
+[§) Note: The value of VRd,max for use in a Country may be found in its National Annex.The recommended value is 0,4
+vj~d where v is given in Expression (6.6N).@2]
+(4) The control perimeter at which shear reinforcement is not required, Uout (or Uout,ef see Figure
+6.22) should be calculated from Expression (6.54):
+Uout,ef = j3VEd / (VRd,c d) (6.54)
+The outermost perimeter of shear reinforcement should be placed at a distance not greater than
+kd within Uout (or Uout,ef see Figure 6.22).
+ffiJ-,/----'; -~'"
+> 2d
+"
+,
+000
+~~~ '~,.(
+~/d'
+000 /\
+:' 00000 .- 00000 ';
+~~
+: 0 0 0 0 0 0 0 0 0 0 :
+~ ~ ~ O~I/
+'--\ 000 0 000 0
+,<:J~
+'y 000
+000 ,U./
+'<
+000
+~" ~/,/~
+',----------~
+[6J [ID
+Perimeter Uout Perimeter Uout,ef
+Figure 6.22: Control perinleters at internal columns
+Note: The value of k for use in a Country may be found in its National Annex. The recommended value is 1,5.
+106BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(5) Where proprietary products are used as shear reinforcement, VRd,cs should be determined
+by testing in accordance with the relevant European Technical Approval. See also 9.4.3.
+6.5 Design with strut and tie models
+6.5.1 General
+(1)P Where a non-linear strain distribution exists (e.g. supports, near concentrated loads or
+plain stress) strut-and-tie models may be used (see also 5.6.4).
+6.5.2 Struts
+(1) The design strength for a concrete strut in a region with transverse compressive stress or
+no transverse stress may be calculated from Expression (6.55) (see Figure 6.23).
+I I I I
+O'Rd,max
+¢=J
+L6J
+transverse compressive stress or
+no transverse stress
+Figure 6.23: Design strength of concrete struts without transverse tension
+(6.55)
+It may be appropriate to assume a higher design strength in regions where multi-axial
+compression exists.
+(2) The design strength for concrete struts should be reduced in cracked compression zones
+and, unless a more rigorous approach is used, may be calculated from Expression (6.56) (see
+Figure 6.24).
+O'Rd,max
+Figure 6.24: Design strength of concrete struts with transverse tension
+=
+O'Rd,max 0,6 Vfcd (6.56)
+v
+Note: The value of for use in a Country may be found in its National Annex. The recommended value is
+given by equation (6.S7N).
+v =
+1 f /2S0 (6.S7N)
+ck
+(3) For struts between directly loaded areas, such as corbels or short deep beams, alternative
+calculation methods are given in 6.2.2 and 6.2.3.
+6.5.3 Ties
+(1) The design strength of transverse ties and reinforcement should be limited in accordance
+with 3.2 and 3.3.
+(2) Reinforcement should be adequately anchored in the nodes.
+107BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(3) Reinforcement required to resist the forces at the concentrated nodes may be smeared
+over a length (see Figure 6.25 a) and b)). When the reinforcement in the node area extends
+over a considerable length of an element, the reinforcement should be distributed over the
+length where the compression trajectories are curved (ties and struts). The tensile force T may
+be obtained by:
+(b
+~J.
+a) for partial discontinuity regions :S see Figure 6.25 a:
+T=!b-a F (6.58)
+4 b
+(b
+~J.
+b) for full discontinuity regions > see Figure 6.25 b:
+T (1 -07
+! ~JF
+= (6.59)
+4 'h
+bef
+h=b =
+h HI2
+B H
+[]J
+Continuity region
+[QJ
+Discontinuity region
+I.
+=
+bef= b bef O,5H + O,65a; a ~ h
+a) Partial discontinuity b) Full discontinuity
+Figure 6.25: Parameters for the determination of transverse tensile forces in a
+compression field with smeared reinforcement
+6.5.4 Nodes
+(1)P The rules for nodes also apply to regions where concentrated forces are transferred in a
+member and which are not designed by the strut-and-tie method.
+(2)P The forces acting at nodes shall be in equilibrium. Transverse tensile forces
+perpendicular to an in-plane node shall be considered.
+(3) The dimensioning and detailing of concentrated nodes are critical in determining their load
+bearing resistance. Concentrated nodes may develop, e.g. where point loads are applied, at
+supports, in anchorage zones with concentration of reinforcement or prestressing tendons, at
+bends in reinforcing bars, and at connections and corners of members.
+(4) The design values for the compressive stresses within nodes may be determined by:
+a) in compression nodes where no ties are anchored at the node (see Figure 6.26)
+108BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(6.60)
+Note: The value of k1 for use in a Country may be found in its National Annex. The recommended value is 1,0.
+where (j" Rd,max is the maximum stress which can be applied at the edges of the node. See
+v.
+6.5.2 (2) for definition of
+Figure 6.26: Compression node without ties
+b) in compression - tension nodes with anchored ties provided in one direction (see Figure
+6.27),
+(6.61 )
+v.
+where O"Rd,max is the maximum of O"Ed,1 and O"Ed,2, See 6.5.2 (2) for definition of @iI
+~ 2so
+-4+-~--------------~
+Ibd
+Figure 6.27: Compression tension node with reinforcement provided in one
+direction
+Note: The value of k2 for use in a Country may be found in its National Annex. The recommended value is
+0,85.
+109BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+c) in compression - tension nodes with anchored ties provided in more than one direction
+(see Figure 6.28),
+where is the maximum compressive stress which can be applied at the edges of the nodes.
+O"Rd,max
+See 6.5.2 (2) for definition of v.
+Note: The values of k1, k2 and k3 for use in a Country may be found in its National Annex. The recommended values
+= =
+are k1 1,0; k2 0,85 and k3 0,75.@2]
+...
+FEtd"
+Ol:.d
+, FEtd.,
+Figure 6.28: Compression tension node with reinforcement provided in two
+directions
+(6.62)
+Note: The value of k3 for use in a Country may be found in its National Annex. The recommended value is
+0,75.
+(5) Under the conditions listed below, the design compressive stress values given in 6.5.4 (4)
+may be increased by up t0100/0 where at least one of the following applies:
+triaxial compression is assured,
+all angles between struts and ties are ~ 550 ,
+the stresses applied at supports or at point loads are uniform, and the node is confined
+by stirrups,
+the reinforcement is arranged in multiple layers,
+the node is reliably confined by means of bearing arrangement or friction.
+(6) Triaxially compressed nodes may be checked according to Expression (3.24) and (3.25)
+with an upper limit (JEd,max k4 V'fed if for all three directions of the struts the distribution of
+load is known.
+Note: The value of k4 for use in a Country may be found in its National Annex. The recommended value is 3,0.
+(7) The anchorage of the reinforcement in compression-tension nodes starts at the beginning
+of the node, e.g. in case of a support anchorage starting at its inner face (see Figure 6.27). The
+anchorage length should extend over the entire node length. In certain cases, the reinforcement
+may also be anchored behind the node. For anchorage and bending of reinforcement, see 8.4
+to 8.6.
+(8) In-plane compression nodes at the junction of three struts may be verified in accordance
+with Figure 6.26. The maximum average principal node stresses ((JeO, (Je1, (Je2, (Je3) should be
+checked in accordance with 6.5.4 (4) a). Normally the following may be assumed:
+F cd.1/a1 F cd ,2ia2 = F cd ,-y a3 resulting in (Jed,1 = (Jed,2 = (Jed,3 = (Jed ,a.
+(9) Nodes at reinforcement bends may be analysed in accordance with Figure 6.28. Tile
+average stresses in the struts should be checked in accordance with 6.5.4 (5). The diameter of
+the mandrel should be checked ~ in accordance with 8.3. @l]
+110BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+6.6 Anchorages and laps
+(1)P The design bond stress is limited to a value depending on the surface characteristics of
+the reinforcement, the tensile strength of the concrete and confinement of surrounding
+concrete. This depends on cover, transverse reinforcement and transverse pressure.
+(2) The length necessary for developing the required tensile force in an anchorage or lap is
+calculated on the basis of a constant bond stress.
+(3) Application rules for the design and detailing of anchorages and laps are given in B.4 to B.B.
+6.7 Partially loaded areas
+(1)P For partially loaded areas, local crushing (see below) and transverse tension forces (see
+6.5) shall be considered.
+(2) For a uniform distribution of load on an area Aco (see Figure 6.29) the concentrated
+resistance force may be determined as follows:
+F = Aco . ~ Ac1 / Aco ::; 3,0 . Aco (6.63)
+Rdu fCd • fCd •
+where:
+Aco is the loaded area,
+Ac1 is the maximum design distribution area with a similar shape to Aco
+(3) The design distribution area Ac1 required for the resistance force F should correspond to
+Rdu
+the following conditions:
+The height for the load distribution in the load direction should correspond to the
+conditions given in Figure 6.29
+the centre of the design distribution area Ac1 should be on the line of action passing
+through the centre of the load area Aco.
+If there is more than one compression force acting on the concrete cross section, the
+designed distribution areas should not overlap.
+The value of FRdu should be reduced if the load is not uniformly distributed on the area Aco or
+if high shear forces exist.
+- line of action
+h
+h (b2 - b1) and
+~ (d 2 - d 1)
+Figure 6.29: Design distribution for partially loaded areas
+111BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(4) Reinforcement should be provided for the tensile force due to the effect of the action.
+6.8 Fatigue
+6.8.1 Verification conditions
+(1)P The resistance of structures to fatigue shall be verified in special cases. This verification
+shall be performed separately for concrete and steel.
+(2) A fatigue verification should be carried out for structures and structural components which
+are subjected to regular load cycles (e.g. crane-rails, bridges exposed to high traffic loads).
+6.8.2 Internal forces and stresses for fatigue verification
+(1)P The stress calculation shall be based on the assumption of cracked cross sections
+neglecting the tensile strength of concrete but satisfying compatibility of strains.
+(2)P The effect of different bond behaviour of prestressing and reinforcing steel shall be taken
+into account by increasing the stress range in the reinforcing steel calculated under the
+assumption of perfect bond by the factor, 7], given by
+(6.64 )
+where:
+As is the area of reinforcing steel
+Ap is the area of prestressing tendon or tendons
+¢>s is the largest diameter of reinforcement
+¢p is the diameter or equivalent diameter of prestressing steel
+1,6 -JA for bundles
+p
+¢p =1 ,75 ¢Wire for single 7 wire strands where ¢Wire is the wire diameter
+¢p =1 ,20 ¢Wire for single 3 wire strands where ¢Wire is the wire diameter
+c;
+is the ratio of bond strength between bonded tendons and ribbed steel in
+concrete. The value is subject to the relevant European Technical Approval. In
+the absence of this the values given in Table 6.2 may be used.
+Table 6.2: Ratio of bond strength, C;, between tendons and reinforcing steel
+c;
+prestressing steel pre- bonded, post-tensioned
+tensioned
+C50/60 ~ C70/85
+smooth bars and wires Not 0,3 0,15
+applicable
+strands 0,6 0,5 0,25
+indented wires 0,7 0,6 0,3
+ribbed bars ~ 0,7 0,35
+Note: For intermediate values between C50/60 and C70/85 interpolation may be used.
+112BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(3) In the design of the shear reinforcement the inclination of the compressive struts Brat may be
+calculated using a strut and tie model or in accordance with Expression (6.65).
+tan B = -Jtan B ~ 1,0 (6.65)
+fat
+where:
+o
+is the angle of concrete compression struts to the beam axis assumed in ULS design
+(see 6.2.3)
+6.8.3 Combination of actions
+(1)P For the calculation of the stress ranges the action shall be divided into non-cycling and
+fatigue-inducing cyclic actions (a number of repeated actions of load).
+(2)P The basic combination of the non-cyclic load is similar to the definition of the frequent
+combination for SLS:
+(6.66)
+The combination of actions in bracket {}, (called the basic combination), may be expressed as:
+:LG . "+" P "+" Q "+" :L'" .Q . (6.67)
+k,J lfI1,1 k,1 't' 2,1 k,1
+j:2:1 i>1
+Note: Ok,1 and Ok,1 are non-cyclic, non-permanent actions
+(3)P The cyclic action shall be combined with the unfavourable basic combination:
+(6.68)
+The combination of actions in bracket { }, (called the basic combination plus the cyclic action),
+can be expressed as:
+Q .Q.J Q
+"" G .n +n P "+" "+n"" "+" (6.69)
+(L..,; k,J lfI1,1 k,1 L..,;lfI2" k,1 fat
+j 21 i>1
+where:
+Qfat is the relevant fatigue load (e.g. traffic load as defined in EN 1991 or other cyclic
+load)
+6.8.4 Veri'fication procedure for reinforcing and prestressing steel
+[§) (1) The damage of a single stress range /1(5 may be determined by using the corresponding
+S-N curves (Figure 6.30) for reinforcing and prestressing steel. The applied load should be
+multiplied by /'F,fat. The resisting stress range at N* cycles ,dO"Rsk obtained should be divided
+by the safety factor YS,fat.
+[§) Note 1: The value of YF,fat is given in 2.4.2.3 (1.). @1]
+113BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+~ reinforcement at yield
+N* log N
+Figure 6.30: Shape of the characteristic fatigue strength curve (S-N-curves for
+reinforcing and prestressing steel)
+Note 2: The values of parameters for reinforcing steels and prestressing steels S-N curves for use in a Country
+may be found in its National Annex. The recommended values are given in Table 6.3N and 6.4N which apply
+for reinforcing and prestressing steel respectively.
+Table 6.3N: Parameters for SaN curves for reinforcing steel
+Type of reinforcement stress exponent L\URsk (MPa)
+N* k1 k2 at N* cycles
+Straight and bent bars 1 10 6 5 9 162,5
+Welded bars and wire fabrics 10 7 3 5 58,5
+Splicing devices 10 7 3 5 35
+Note 1: Values for are those for straight bars. Values for bent bars should be obtained using a
+reduction factor c:;= 0,35 + 0,026 D /¢.
+where:
+D diameter of the mandrel
+¢ bar diameter
+Table 6.4N: Parameters for SaN curves of prestressing steel
+SaN curve of prestressing steel stress exponent L\URsk (MPa)
+used for
+N* k1 k2 at N* cycles
+pre-tensioning 10 6 5 9 185
+post-tensioning
+single strands in plastic ducts 106 5 9 185
+- straight tendons or curved 106
+5 10 150
+tendons in plastic ducts
+curved tendons in steel ducts 10 6 5 7 120
+- splicing devices 6
+10 5 5 80
+(2) For multiple cycles with variable amplitudes the damage may be added by using the
+Palmgren-Miner Rule. Hence, the fatigue damage factor OEd of steel caused by the relevant
+fatigue loads should satisfy the condition:
+114BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+SECTION 7 SERVICEABILITY LIMIT STATES (SLS)
+7.1 General
+(1)P This section covers the common serviceability limit states. These are:
+stress limitation (see 7.2)
+crack control (see 7.3)
+deflection control (see 7.4)
+Other limit states (such as vibration) may be of importance in particular structures but are not
+covered in this Standard.
+(2) In the calculation of stresses and deflections, cross-sections should be assumed to be
+uncracked provided that the flexural tensile stress does not exceed fct,eff. The value of fct,eff may
+be taken as fctm or fctm,l1 provided that the calculation for minimum tension reinforcement is also
+based on the same value. For the purposes of calculating crack widths and tension stiffening
+f should be used.
+ctm
+7.2 Stress limitation
+(1)P The compressive stress in the concrete shall be limited in order to avoid longitudinal
+cracks, micro-cracks or high levels of creep, where they could result in unacceptable effects on
+the function of the structure.
+(2) Longitudinal cracks may occur if the stress level under the characteristic combination of
+loads exceeds a critical value. Such cracking may lead to a reduction of durability. In the
+absence of other measures, such as an increase in the cover to reinforcement in the
+compressive zone or confinement by transverse reinforcement, it may be appropriate to limit
+the compressive stress to a value k1fck in areas exposed to environments of exposure classes
+XD, XF and XS (see Table 4.1).
+Note: The value of k1 for use in a Country may be found in its National Annex. The recommended value is 0,6.
+(3) If the stress in the concrete under the quasi-permanent loads is less than k2fck' linear creep
+may be assumed. If the stress in concrete exceeds k2fck' non-linear creep should be
+considered (see 3.1.4)
+Note: The value of k2 for use in a Country may be found in its National Annex. The recommended value is
+0,45.
+(4)P Tensile stresses in the reinforcement shall be limited in order to avoid inelastic strain,
+unacceptable cracking or deformation.
+(5) ~ For the appearance unacceptable cracking or deformation @il may be assumed to be
+avoided if, under the characteristic combination of loads, the tensile strength in the reinforcement
+does not exceed k 3 f yk' Where the stress is caused by an imposed deformation, the tensile
+strength should not exceed k 4 f yk. The mean value of the stress in prestressing tendons should
+not exceed ksfyk.
+Note: The values of k3, k4 and k5 for use in a Country may be found in its National Annex. The
+recommended values are 0,8, 1 and 0,75 respectively.
+118BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+7.3 C rack control
+7.3.1 General considerations
+(1)P Cracking shall be limited to an extent that will not impair the proper functioning or
+durability of the structure or cause its appearance to be unacceptable.
+(2) Cracking is normal in reinforced concrete structures subject to bending, shear, torsion or
+tension resulting from either direct loading or restraint or imposed deformations.
+(3) Cracks may also arise from other causes such as plastic shrinkage or expansive chemical
+reactions within the hardened concrete. Such cracks may be unacceptably large but their
+avoidance and control lie outside the scope of this Section.
+(4) Cracks may be permitted to form without any attempt to control their width, provided they
+do not impair the functioning of the structure.
+(5) ~ A lirniting value, w max, for the calculated crack width, Wk, taking into account the
+proposed function and nature of the structure and the costs of limiting cracking, should be
+established.
+Note: The value of Wmax for use in a Country may be found in its National Annex. The recommended values
+for relevant exposure classes are given in Table 7.1 N.
+Table 7.1 N Recommended values of Wmax (mm)
+I
+Exposure Reinforced members and prestressed Prestressed members with
+Class members with unbonded tendons bonded tendons
+I
+.
+Quasi-permanent load combination Frequent load combination
+XO, XC1 0,41 0,2
+XC2, XC3, XC4 0,22
+~ 0,3
+XD1, XD2, XD3,
+Decompression
+XS1, XS2, XS3 @il
+AC2
+Note 1: For XO, XC1 exposure classes, crack width has no influence on durability and
+~this limit is set to give generally acceptable appearance. In the absence @1]
+of appearance conditions this limit may be relaxed.
+I Note 2: For these exposure classes, in addition, decompression should be checked under the
+quasi-permanent combination of loads.
+In the absence of specific requirements (e.g. water-tightness), it may be assumed that limiting the calculated
+crack widths to the values of Wmax given in Table 7.1 N, under the quasi-permanent combination of loads, will
+generally be satisfactory for reinforced concrete members in buildings with respect to appearance and
+durability.
+The durability of prestressed members may be more critically affected by cracking. In the absence of more
+detailed requirements, it may be assumed that limiting the calculated crack widths to the values of Wmax given
+in Table 7.1 N, under the frequent combination of loads, will generally be satisfactory for prestressed concrete
+members. The decompression limit requires that all parts of the bonded tendons or duct lie at least 25 mm
+within concrete in compression.
+(6) For members with only unbonded tendons, the requirements for reinforced concrete
+elements apply. For members with a combination of bonded and unbonded tendons
+requirements for prestressed concrete members with bonded tendons apply.
+119BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(7) Special measures may be necessary for members subjected to exposure class XD3. The
+choice of appropriate measures will depend upon the nature of the aggressive agent involved.
+(8) When using strut-and-tie models with the struts oriented according to the compressive
+stress trajectories in the uncracked state, it is possible to use the forces in the ties to obtain the
+corresponding steel stresses to estinlate the crack width (see 5.6.4 (2).
+(9) Crack widths may be calculated according to 7.3.4. A simplified alternative is to linlit the bar
+size or spacing according to 7.3.3.
+7.3.2 Minimum reinforcenlent areas
+(1)P If crack control is required, a minimum amount of bonded reinforcement is required to
+control cracking in areas where tension is expected. The amount may be estimated from
+equilibrium between the tensile force in concrete just before cracking and the tensile force in
+reinforcement at yielding or at a lower stress if necessary to limit the crack width.
+(2) Unless a more rigorous calculation shows lesser areas to be adequate, the required
+minimum areas of reinforcement may be calculated as follows. In profiled cross sections like T
+beams and box girders, minimum reinforcement should be determined for the individual parts of
+the section (webs, flanges).
+=
+As,minO'"s ke k fet,eff Aet (7.1 )
+where:
+As,min is the minimum area of reinforcing steel within the tensile zone
+Aet is the area of concrete within tensile zone. The tensile zone is that part of the
+section which is calculated to be in tension just before formation of the first crack
+O'"s is the absolute value of the maximum stress permitted in the reinforcement
+immediately after formation of the crack. This may be taken as the yield strength
+of the reinforcement, f yk. A lower value may, however, be needed to satisfy the
+crack width limits according to the maximum bar size or spacing (see 7.3.3 (2))
+fet,eff is the mean value of the tensile strength of the concrete effective at the time
+when the cracks may fi rst be expected to occu r:
+fet,eff = fetm or lower, (fetm(t)), if cracking is expected earlier than 28 days
+k is the coefficient which allows for the effect of non-uniform self-equilibrating
+stresses, which lead to a reduction of restraint forces
+= 1,0 for webs with h s; 300 mm or flanges with widths less than 300 mm
+= 0,65 for webs with h ~ 800 mm or flanges with widths greater than 800 mm
+intermediate values may be interpolated
+ke is a coefficient which takes account of the stress distribution within the section
+immediately prior to cracking and of the change of the lever arm:
+For pure tension ke = 1,0
+For bending or bending combined with axial forces:
+- For rectangular sections and webs of box sections and T -sections:
+1
+0,4 . [1- (J"c s; 1 (7.2)
+k1 (h / h )fct,eff
+*
+- For flanges of box sections and T -sections:
+120BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+k = 09 F f e r ~, 05 (7.3)
+C ,
+Act
+ct,eff
+where
+(Jc is the mean stress of the concrete acting on the part of the section under
+consideration:
+(7.4)
+NEd is the axial force at the serviceability limit state acting on the part of the
+cross-section under consideration (compressive force positive). NEd should
+be determined considering the characteristic values of prestress and axial
+forces under the relevant combination of actions
+h* h* = h for h < 1,0 m
+=
+h* 1,0 m for h ~ 1,0 m
+k1 is a coefficient considering the effects of axial forces on the stress
+distribution:
+k1 = 1,5 if NEd is a compressive force
+2h*
+k1 if NEd is a tensile force
+3h
+Fer is the absolute value of the tensile force within the flange immediately prior
+to cracking due to the cracking moment calculated with fct,eff
+(3) Bonded tendons in the tension zone may be assumed to contribute to crack control within a
+distance ~ 150 mm from the centre of the tendon. This may be taken into account by adding the
+term ~1Ap'L\(Jp to the left hand side of Expression (7.1),
+where
+Ap' is the area of pre or post-tensioned tendons within Ac,eff.
+Ac,eff is the effective area of concrete in tension surrounding the reinforcement or
+prestressing tendons of depth, hc,ef, where hc,ef is the lesser of 2,5(h-d), (h-x)/3 or
+h/2 (see Figure 7.1).
+is the adjusted ratio of bond strength taking into account the different diameters of
+prestressing and reinforcing steel:
+~¢.
+= :: (7.5)
+~ ratio of bond strength of prestressing and reinforcing steel, according to Table 6.2
+in 6.8.2.
+r/Js largest bar diameter of reinforcing steel
+¢p equivalent diameter of tendon according to 6.8.2
+If only prestressing steel is used to control cracking,
+L\(Jp Stress variation in prestressing tendons from the state of zero strain of the concrete
+at the same level
+(4) In prestressed members no minimum reinforcement is required in sections where, under
+the characteristic combination of loads and the characteristic value of prestress, the concrete is
+compressed or the absolute value of the tensile stress in the concrete is below (J ct,p'
+Note: The value of () ct,p for use in a Country may be found in its National Annex. The recommended value is
+fct.eff in accordance with 7.3.2 (2).
+121BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+x
+o
+h d
+~ - level of steel centroid
+[]] - effective tension area, Ac,eff
+6'
+1
+a) Beam
+[]] - effective tension area, Ac,eff
+b) Slab
+[]] - effective tension area for upper
+surface, Act,eff
+[QJ -
+effective tension area for lower
+surface, Acb,eff
+c) Member in tension
+Figure 7.1: Effective tension area (typical cases)
+7.3.3 Control of cracking without direct calculation
+(1) For reinforced or prestressed slabs in buildings subjected to bending without significant
+axial tension, specific measures to control cracking are not necessary where the overall depth
+does not exceed 200 mm and the provisions of 9.3 have been applied.
+(2) The rules given in 7.3.4 may be presented in a tabular form by restricting the bar diameter
+or spacing as a simplification.
+Note: Where the minimum reinforcement given by 7.3.2 is provided, crack widths are unlikely to be excessive
+if:
+for cracking caused dominantly by restraint, the bar sizes given in Table 7.2N are not exceeded where the
+steel stress is the value obtained immediately after cracking (i.e. 0"s in Expression (7.1)).
+for cracks caused mainly by loading, either the provisions of Table 7.2N or the provisions of Table 7.3N are
+complied with. The steel stress should be calculated on the basis of a cracked section under the relevant
+combination of actions.
+122BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+For pre-tensioned concrete, where crack control is mainly provided by tendons with direct bond, Tables 7.2N
+and 7.3N may be used with a stress equal to the total stress minus prestress. For post-tensioned concrete,
+where crack control is provided mainly by ordinary reinforcement, the tables may be used with the stress in this
+reinforcement calculated with the effect of prestressing forces included.
+t/s
+Table 7.2N Maximum bar diameters for crack control1
+Steel stressL Maximum bar size [mm]
+[MPa] Wk= 0,4 mm Wk= 0,3 mm Wk= 0,2 mm
+160 40 32 25
+200 32 25 16
+240 20 16 12
+280 16 12 8
+320 12 10 6
+360 10 8 5
+400 8 6 4
+450 6 5 -
+Notes: 1. The values in the table are based on the following assumptions:
+~ c = 25mm; fet,eff = 2,9MPa; her 0,5h; (h-d) = 0,1h; k1 = 0,8; k2 = 0,5; ke 0,4; k = 1,0;
+k t = 0,4 and k 4 = 1,0 @iI
+2. Under the relevant combinations of actions
+Table 7.3N Maximum bar spacing for crack control1
+Steel stressL Maximum bar spacing [mm]
+[MPa] Wk=O,4 mm wk=0,3 mm wk=0,2 mm
+160 300 300 200
+200 300 250 150
+240 250 200 100
+280 200 150 50
+320 150 100 -
+360 100 50 -
+For Notes see Table 7.2N
+The maximum bar diameter should be modified as follows:
+Bending (at least part of section in compression):
+kh
+A,s A,* (f 12 9) 2 ( ch -cdr ) (7.6N)
+'I/: 'f/ ct.eff ,
+Tension (uniform axial tension)
+=
+¢s ¢* s(fet.eff/2,9)her/(8(h-d)) (7.7N)
+where:
+¢s is the adjusted maximum bar diameter
+¢*s is the maximum bar size given in the Table 7.2N
+h is the overall depth of the section
+her is the depth of the tensile zone immediately prior to cracking, considering the characteristic values
+of prestress and axial forces under the quasi-permanent combination of actions
+d is the effective depth to the centroid of the outer layer of reinforcement
+Where all the section is under tension h - d is the minimum distance from the centroid of the layer of
+reinforcement to the face of the concrete (consider each face where the bar is not placed symmetrically).
+123BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+(3) Beams with a total depth of 1000 mm or more, where the main reinforcement is
+concentrated in only a small proportion of the depth, should be provided with additional skin
+reinforcement to control cracking on the side faces of the beam. This reinforcement should be
+evenly distributed between the level of the tension steel and the neutral axis and should be
+located within the links. The area of the skin reinforcen1ent should not be less than the amount
+obtained from 7.3.2 (2) taking k as 0,5 and as as f yk. The spacing and size of suitable bars may
+be obtained from 7.3.4 ~ or a suitable simplification assurrling pure tension @il and a steel
+stress of half the value assessed for the main tension reinforcement.
+(4) It should be noted that there are particular risks of large cracks occurring in sections where
+there are sudden changes of stress, e.g.
+- at changes of section
+near concentrated loads
+positions where bars are curtailed
+- areas of high bond stress, particularly at the ends of laps
+Care should be taken at such areas to minimise the stress changes wherever possible.
+However, the rules for crack control given above will normally ensure adequate control at these
+points provided that the rules for detailing reinforcement given in Sections 8 and 9 are applied.
+(5) Cracking due to tangential action effects may be assumed to be adequately controlled if the
+detailing rules given in 9.2.2, 9.2.3, 9.3.2 and 9.4.3 are observed. @il
+7.3.4 Calculation of crack widths
+(1) The crack width, Wk, may be calculated from Expression (7.8):
+Wk = sr,max (8sm - 8em) (7.8)
+where
+Sr,max is the maximum crack spacing
+8sm is the mean strain in the reinforcement under the relevant combination of loads,
+including the effect of imposed deformations and taking into account the effects of
+tension stiffening. Only the additional tensile strain beyond the state of zero strain
+of the concrete at the same level is considered
+8em is the mean strain in the concrete between cracks
+(2) 8sm - 8em may be calculated fron1 the expression:
+(1
+as k fct,eff + a p )
+t e p,eff
+C" = ___ - -=--______ >_ 0,6 a s (7.9)
+Esm C.cm
+Es Es
+where:
+as is the stress in the tension reinforcement assuming a cracked section. For
+pretensioned men1bers, as may be replaced by b.ap the stress variation in
+prestressing tendons from the state of zero strain of the concrete at the same
+level.
+a is the ratio Es/ Eem
+e
++;1
+[§) Pp,eff (As A'p )/Ac,eff @il (7.10)
+Ap' and Ae,eff are as defined in 7.3.2 (3)
+~1 according to Expression (7.5)
+k t is a factor dependent on the duration of the load
+124BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+k t = 0,6 for short term loading
+k = 0,4 for long term loading
+t
+(3) In situations where bonded reinforcenlent is fixed at reasonably close centres within the
+tension zone (spacing::;; 5(c+¢/2), the maximum final crack spacing may be calculated from
+Expression (7.11) (see Figure 7.2):
+J-----------~- -------------- -
+- <---:.:;:-
+---:-;::r -
+[KJ -
+• Neutral axis
+(
+I ~/q.1
+fI
+I C I [ID - Concrete tension surface
+[QJ -
+Crack spacing predicted by
+1-- - - - - - - - - -- - -- - - -- - - - - - - -Ir - - -- - - --.... - -- - -- - ~ Expression (7.14)
+./, .....---:,.... ..-=: -.-r.-J - -------~--:rt "\ --- ---:I- -----/-: :
+/' Icl "\
+I;"
+/~: ~ ::\ G ' / / ,,- : : [QJ - Crack spacing predicted by
+j' \ : :;- \"
+I [QJ
+.,..- ...: :: ----r~ ··k. Expression (7.11)
+~ ~ -I
+[[] - Actual crack width
+Figure 7.2: Crack width, w, at concrete surface relative to distance from bar
+=
+sr,max k3C + k1 k2k4¢ / jJp,eff (7.11)
+where:
+¢ is the bar diameter. Where a mixture of bar diameters is used in a section, an
+equivalent diameter, ¢eq, should be used_ For a section with n1 bars of diameter ¢1
+and n2 bars of diameter ch, the following expression should be used
+2
+¢ = n1¢1 + n2¢~
+(7.12)
+n ¢1 + n ¢2
+eq 1 2
+c is the cover to the longitudinal reinforcement
+k1 is a coefficient which takes account of the bond properties of the bonded
+reinforcement:
+=
+0,8 for high bond bars
+= 1,6 for bars with an effectively plain surface (e.g. prestressing tendons)
+k2 is a coefficient which takes account of the distribution of strain:
+= 0,5 for bending
+= 1,0 for pure tension
+For cases of eccentric tension or for local areas, intermediate values of k2 should be
+used which may be calculated from the relation:
+(7.13)
+I§)k = (£ 1 + £2) / (2£1) @il
+2
+Where is the greater and is the lesser tensile strain at the boundaries of the
+&1 &2
+section considered, assessed on the basis of a cracked section
+125BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+Note: The values of k3 and k4 for use in a Country may be found in its National Annex. The recommended
+values are 3,4 and 0,425 respectively.
+Where the spacing of the bonded reinforcement exceeds 5(c+¢/2) (see Figure 7.2) or where
+there is no bonded reinforcement within the tension zone, an upper bound to the crack width
+may be found by assurrling a maximum crack spacing:
+=
+Sr,max 1,3 (h x) (7.14 )
+(4) Where the angle between the axes of principal stress and the direction of the
+reinforcement, for members reinforced in two orthogonal directions, is significant (>15°), then
+the crack spacing sr,max may be calculated from the following expression:
+1
+(7.15)
+Sr,max = o
+cosO
+Sr,max,y Sr,max,z
+where:
+e
+is the angle between the reinforcement in the y direction and the direction of the
+principal tensile stress
+Sr,max,y Sr,max,z are the crack spacings calculated in the y and z directions respectively,
+according to 7.3.4 (3)
+(5) For walls subjected to early thermal contraction where the horizontal steel area, As does not
+fulfil the requirements of 7.3.2 and where the bottom of the wall is restrained by a previously
+cast base, sr,max may be assumed to be equal to 1,3 times the height of the wall.
+Note: Where simplified methods of calculating crack width are used they should be based on the properties
+given in this Standard or substantiated by tests.
+7.4 Deflection control
+7.4.1 General considerations
+(1)P The deformation of a member or structure shall not be such that it adversely affects its
+proper functioning or appearance.
+(2) Appropriate limiting values of deflection taking into account the nature of the structure, of
+the finishes, partitions and fixings and upon the function of the structure should be established.
+(3) Deformations should not exceed those that can be accommodated by other connected
+elements such as partitions, glazing, cladding, services or finishes. In some cases limitation
+may be required to ensure the proper functioning of machinery or apparatus supported by the
+structure, or to avoid ponding on flat roofs.
+Note: The limiting deflections given in (4) and (5) below are derived from ISO 4356 and should generally
+result in satisfactory performance of buildings such as dwellings, offices, public buildings or factories. Care
+should be taken to ensure that the limits are appropriate for the particular structure considered and that that
+there are no special requirements. Further information on deflections and limiting values may be obtained from
+ISO 4356.
+(4) The appearance and general utility of the structure could be irrlpaired when the calculated
+sag of a beam, slab or cantilever subjected to quasi-permanent loads exceeds span/250. The
+sag is assessed relative to the supports. Pre-camber may be used to corrlpensate for some or
+126BS EN 1992-1-1:2004
+EN 1992-1-1:2004 (E)
+all of the deflection but any upward deflection incorporated in the formwork should not generally
+exceed span/250.
+(5) Deflections that could damage adjacent parts of the structure should be limited. For the
+deflection after construction, span/500 is normally an appropriate limit for quasi-permanent
+loads. Other limits may be considered, depending on the sensitivity of adjacent parts.
+(6) The limit state of deformation may be checked by either:
+- by limiting the span/depth ratio, according to 7.4.2 or
+- by comparing a calculated deflection, according to 7.4.3, with a limit value
+Note: The actual deformations may differ from the estimated values, particularly if the values of applied
+moments are close to the cracking moment. The differences will depend on the dispersion of the material
+properties, on the environmental conditions, on the load history, on the restraints at the supports, ground
+conditions, etc.
+7.4.2 Cases where calculations may be omitted
+(1)P Generally, it is not necessary to calculate the deflections explicitly as simple rules, for
+example limits to span/depth ratio may be formulated, which will be adequate for avoiding
+deflection problems in normal circumstances. More rigorous checks are necessary for members
+which lie outside such limits, or where deflection limits other than those implicit in simplified
+methods are appropriate.
+(2) Provided that reinforced concrete beams or slabs in buildings are dimensioned so that they
+comply with the limits of span to depth ratio given in this clause, their deflections may be
+considered as not exceeding the limits set out in 7.4.1 (4) and (5). The limiting span/depth ratio
+may be estimated using Expressions (7.16.a) and (7.16.b) and multiplying this by correction
+factors to allow for the type of reinforcement used and other variables. No allowance has been
+made for any pre-camber in the derivation of these Expressions.
+Po (po J%]
+dJ --K[ 11+1.sK-;;+3.2K -;; 1 if p s po (7.16.a)
+J Kr l 11+1.sK Po +_1 K~ p.] if p > po (7.16.b)
+d P pi 12 Po
+where:
+lid is the limit span/depth
+K is the factor to take into account the different structural systems
+K
+~ po is the reference reinforcement ratio = 10-3 @il
+p is the required tension reinforcement ratio at mid-span to resist the moment due to
+the design loads (at support for cantilevers)
+p' is the required compression reinforcement ratio at mid-span to resist the moment due
+to design loads (at support for cantilevers)
+fck is in MPa units
+Expressions (7.16.a) and (7 .16.b) have been derived on the assumption that the steel stress,
+under the appropriate design load at SLS at a cracked section at the mid-span of a beam or
+slab or at the support of a cantilever, is 310 MPa, (corresponding roughly to fyk = 500 MPa).
+127
