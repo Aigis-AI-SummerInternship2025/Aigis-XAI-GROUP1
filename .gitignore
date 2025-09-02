@@ -1,0 +1,22 @@
+echo "# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+# Virtual environment
+.venv/
+.env/
+# Node.js
+node_modules/
+# Modèles et données volumineuses
+models/
+vectorstores/
+# Documentation temporaire
+docs/
+# Systèmes
+.DS_Store
+Thumbs.db
+# IDE / éditeurs
+.vscode/
+.idea/" > D:\Desktop\aigis-api\Aigis-XAI-GROUP1\.gitignore

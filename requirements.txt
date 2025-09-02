@@ -1,0 +1,21 @@
+# API
+fastapi
+uvicorn
+
+# LLM & RAG
+langchain
+langchain-ollama
+langchain-community
+faiss-cpu
+
+# PDF et lecture de documents
+pypdf
+
+# Variables d'environnement
+python-dotenv
+
+# Compter les tokens (optionnel)
+tiktoken
+
+# Langue et détection
+langdetect
