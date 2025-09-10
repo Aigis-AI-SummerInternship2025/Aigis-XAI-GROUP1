@@ -6,60 +6,21 @@ import tensorflow as tf
 import cv2
 import time
 from tensorflow.keras.models import load_model
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
-from langchain.chains import LLMChain
-from langchain_community.vectorstores import FAISS
-from langchain.memory import ConversationBufferMemory
-from langchain.prompts import PromptTemplate
-from dotenv import load_dotenv
-import re
-
-# --- NEW: explainability imports ---
 import shap
-import matplotlib.pyplot as plt  # (not used for plotting in UI, but SHAP may import pyplot)
 import io
 from datetime import datetime
+from fpdf import FPDF
+import re
 
-load_dotenv()
-
+# Initialize session state attributes
+if 'last_pathology' not in st.session_state:
+    st.session_state.last_pathology = None
 # Load the model
 model = load_model('agis0001.keras')
 
 # Class labels (must match model output order)
 target_names = ['Corrosion', 'Crack', 'normal structure', 'Spalling Concrete']
-# Keep a class_names alias (used later) mapped to target_names to avoid NameError
 class_names = target_names
-
-# Initialize OpenAI client and embeddings
-llm = ChatOpenAI(openai_api_key=os.getenv("OPENAI_API_KEY"), model_name="gpt-4o")
-embeddings = OpenAIEmbeddings(api_key=os.getenv("OPENAI_API_KEY"))
-
-# Load the vector store
-vectorstore = FAISS.load_local("vector_db", embeddings, allow_dangerous_deserialization=True)
-
-# Define a custom prompt template for LangChain with a single input variable
-prompt_template = """
-{full_prompt}
-"""
-prompt = PromptTemplate(
-    input_variables=["full_prompt"],
-    template=prompt_template
-)
-
-# Initialize LangChain memory and chain in session state to persist across reruns
-if 'memory' not in st.session_state:
-    st.session_state.memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
-if 'conversation' not in st.session_state:
-    st.session_state.conversation = LLMChain(
-        llm=llm,
-        prompt=prompt,
-        memory=st.session_state.memory,
-        verbose=True  # Enable for debugging
-    )
-if 'raw_history' not in st.session_state:
-    st.session_state.raw_history = []
-if 'last_pathology' not in st.session_state:
-    st.session_state.last_pathology = None
 
 # Streamlit page settings with custom theme
 st.set_page_config(
@@ -233,7 +194,7 @@ def overlay_shap_on_image(image_pil, shap_map_2d, alpha=0.6):
     m = (m / denom) ** 0.5  # <- gamma correction (emphasize smaller values)
     m = (m * 255.0).astype(np.uint8)
 
-    heat = cv2.applyColorMap(m,cv2.COLORMAP_TURBO)
+    heat = cv2.applyColorMap(m, cv2.COLORMAP_TURBO)
     heat = cv2.cvtColor(heat, cv2.COLOR_BGR2RGB)
 
     image_resized = image_pil.resize((heat.shape[1], heat.shape[0]))
@@ -246,26 +207,64 @@ def save_pil_to_bytes(pil_img, fmt="PNG"):
     buf.seek(0)
     return buf
 
-# Sync memory with session state history at the start
-if 'chat_history' not in st.session_state:
-    st.session_state.chat_history = []
-if 'raw_history' not in st.session_state:
-    st.session_state.raw_history = []
-if 'last_pathology' not in st.session_state:
-    st.session_state.last_pathology = None
+# Function to generate PDF report using FPDF
+class PDFReport(FPDF):
+    def header(self):
+        self.set_font("Arial", "B", 16)
+        self.cell(0, 10, "Aigis Pathology Detection Report", 0, 1, "C")
+        self.ln(10)
 
-# Ensure memory is synced with chat_history
-for msg in st.session_state.chat_history:
-    if msg["role"] == "user" and msg["content"] not in [m.content for m in st.session_state.memory.load_memory_variables({})["chat_history"] if m.type == "human"]:
-        st.session_state.memory.save_context({"input": msg["content"]}, {"output": ""})
-    elif msg["role"] == "assistant" and msg["content"] not in [m.content for m in st.session_state.memory.load_memory_variables({})["chat_history"] if m.type == "ai"]:
-        st.session_state.memory.save_context({"input": ""}, {"output": msg["content"]})
+    def chapter_title(self, title):
+        self.set_font("Arial", "B", 12)
+        self.cell(0, 10, title, 0, 1, "L")
+        self.ln(5)
 
-# Debug prints (console)
-print("Initial Memory State:", st.session_state.memory.load_memory_variables({})["chat_history"])
-print("Initial Session State History:", st.session_state.chat_history)
-print("Initial Raw History:", st.session_state.raw_history)
-print("Last Pathology:", st.session_state.last_pathology)
+    def chapter_body(self, body):
+        self.set_font("Arial", "", 12)
+        self.multi_cell(0, 10, body)
+        self.ln()
+
+    def add_image(self, image_path):
+        self.image(image_path, x=10, y=None, w=180)
+
+def generate_pdf_report(image_path, predictions, shap_image, eurocode_explanation, filename, user_notes=""):
+    pdf = PDFReport()
+    pdf.add_page()
+    pdf.set_auto_page_break(auto=True, margin=15)
+
+    # Title and metadata
+    current_date = datetime.now().strftime("%Y-%m-%d")
+    current_time = datetime.now().strftime("%H:%M:%S")
+    pdf.chapter_title(f"Date: {current_date} | Time: {current_time}")
+    pdf.chapter_title(f"Filename: {filename}")
+
+    # User notes
+    pdf.chapter_title("User Notes")
+    pdf.chapter_body(user_notes if user_notes else "No additional notes provided.")
+
+    # Pathology Prediction
+    pdf.chapter_title("Predicted Pathology")
+    pathology_text = "\n".join([f"- {name}: {prob:.2f}%" for name, prob in zip(target_names, predictions * 100)])
+    pdf.chapter_body(pathology_text)
+
+    # SHAP Heatmap
+    pdf.chapter_title("SHAP Heatmap Explanation")
+    pdf.chapter_body("Explaining the model's decision-making process using SHAP (SHapley Additive exPlanations). Warm colors (yellow/green/red) indicate pixels that increase evidence for the predicted class, while the intensity reflects the magnitude of influence.")
+    pdf.add_image(shap_image)
+
+    # Eurocode Explanation
+    pdf.chapter_title("Eurocode-Based Explanation")
+    pdf.chapter_body(eurocode_explanation)
+
+    # Metadata
+    pdf.chapter_title("Metadata")
+    pdf.chapter_body(f"Report Generated: {current_date} at {current_time}\nImage Filename: {filename}")
+
+    # Save PDF to bytes
+    pdf_buffer = io.BytesIO()
+    pdf.output(pdf_buffer)
+    pdf_buffer.seek(0)
+    return pdf_buffer
 
 if uploaded_file is not None:
     # Display uploaded image
@@ -297,10 +296,9 @@ if uploaded_file is not None:
                 pathology_data["diagnosis"] = eurocode_diagnosis(crack_width)
             pathologies_metadata[pathology] = pathology_data
 
-    # Update last_pathology with detected pathology only if no user-provided pathology exists
+    # Update last_pathology with detected pathology
     if st.session_state.last_pathology is None or not re.search(r"\d+\.?\d* mm", st.session_state.last_pathology or ""):
         st.session_state.last_pathology = generate_pathology_summary(pathologies_metadata)
-    print("Updated Last Pathology:", st.session_state.last_pathology)
 
     # Display annotated image
     st.image(annotated_image, caption="Detected Pathologies", use_column_width=True)
@@ -332,7 +330,7 @@ if uploaded_file is not None:
             # Background for explainer
             bg = make_background(image_array, copies=8, blur_ks=11)
             explainer = build_shap_explainer(model, bg)
-            shap_values = compute_shap_values(explainer, image_array)  # list per class OR single array
+            shap_values = compute_shap_values(explainer, image_array)
 
             # If SHAP returned a single entry for all classes, replicate to len(target_names)
             if len(shap_values) == 1 and len(predictions) > 1:
@@ -356,11 +354,34 @@ if uploaded_file is not None:
             sv2d = normalize_to_2d_map(shap_values[sel_idx], sel_idx, num_classes_guess)
 
             # Overlay SHAP heatmap
-            overlay = overlay_shap_on_image(image, sv2d, alpha=0.55)
-            st.image(overlay, caption="SHAP Explanation")
+            shap_overlay = overlay_shap_on_image(image, sv2d, alpha=0.55)
+            st.image(shap_overlay, caption="SHAP Explanation")
+
+            # Save SHAP image for report
+            shap_image_path = "shap_heatmap.png"
+            shap_overlay.save(shap_image_path)
+
+            # Static Eurocode explanation (no API required for testing)
+            eurocode_response = """
+This is a placeholder Eurocode-based explanation. According to Eurocode 2 (EN 1992-1-1), cracks with widths less than 0.2 mm are considered minor and require no immediate action. For cracks between 0.2 mm and 0.3 mm, monitoring is recommended based on exposure class (e.g., XC1). Cracks exceeding 0.3 mm necessitate immediate repair, including cleaning, epoxy injection, and regular monitoring.
+"""
+
+            # User notes input
+            user_notes = st.text_area("Add notes for the report (optional):", height=100)
+
+            # Generate and offer PDF report
+            if st.button("Generate PDF Report"):
+                pdf_buffer = generate_pdf_report(shap_image_path, predictions, shap_image_path, eurocode_response, uploaded_file.name, user_notes)
+                pdf_path = f"report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
+                st.download_button(
+                    label="Download PDF Report",
+                    data=pdf_buffer,
+                    file_name=pdf_path,
+                    mime="application/pdf"
+                )
 
             # Download overlay
-            buf = save_pil_to_bytes(overlay, fmt="PNG")
+            buf = save_pil_to_bytes(shap_overlay, fmt="PNG")
             st.download_button(
                 "Download SHAP overlay (PNG)",
                 data=buf,
@@ -376,149 +397,6 @@ if uploaded_file is not None:
                 """)
     except Exception as e:
         st.error(f"SHAP explanation failed: {e}")
-
-    # ---------- Chatbox section with LangChain ----------
-    st.markdown("---")
-    st.subheader("💬 Chat with Aigis (Eurocode Expert)")
-    st.write("Ask about the detected pathologies or Eurocode standards.")
-
-    # Clear chat history button
-    if st.button("Clear Chat History"):
-        st.session_state.chat_history = []
-        st.session_state.raw_history = []
-        st.session_state.memory.clear()
-        st.session_state.last_pathology = None
-        st.rerun()
-
-    # Initialize context
-    context = (
-        "You are a Eurocode expert and an assistant for a building pathology detection AI named Aigis. "
-        "Provide answers specific to Eurocode standards and related repair techniques."
-    )
-    pathology_summary = generate_pathology_summary(pathologies_metadata)
-
-    # Limit chat history to prevent memory overload
-    if len(st.session_state.chat_history) > 10:
-        st.session_state.chat_history = st.session_state.chat_history[-10:]
-        st.session_state.raw_history = st.session_state.raw_history[-10:]
-
-    # Display chat history
-    for message in st.session_state.chat_history:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
-
-    # User input
-    user_question = st.text_input(
-        "Your question:",
-        placeholder="Type your question here...",
-        label_visibility="collapsed")
-    if user_question:
-        # Add user message to chat history and raw history
-        st.session_state.chat_history.append({"role": "user", "content": user_question})
-        st.session_state.raw_history.append({"role": "user", "content": user_question})
-        with st.chat_message("user"):
-            st.markdown(user_question)
-
-        # Update last_pathology if user provides a new crack width
-        if "mm" in user_question.lower() and "crack" in user_question.lower():
-            st.session_state.last_pathology = user_question
-            print("Updated Last Pathology from User Question:", st.session_state.last_pathology)
-
-        # Retrieve relevant documents from vector store
-        retrieved_docs = vectorstore.similarity_search(user_question, k=3)  # Retrieve top 3 relevant chunks
-        retrieved_text = "\n".join([doc.page_content for doc in retrieved_docs])
-
-        # Get response from LangChain
-        with st.spinner("Thinking..."):
-            try:
-                # Debug: Print memory state before processing
-                print("Memory Before Processing:", st.session_state.memory.load_memory_variables({})["chat_history"])
-
-                # Format chat history for the prompt, fallback to raw_history if memory is empty
-                chat_history_str = ""
-                memory_history = st.session_state.memory.load_memory_variables({})["chat_history"]
-                if memory_history:
-                    for msg in memory_history:
-                        role = "User" if msg.type == "human" else "Aigis"
-                        if msg.content:  # Only include non-empty messages
-                            chat_history_str += f"{role}: {msg.content}\n"
-                else:
-                    # Fallback to raw_history
-                    for msg in st.session_state.raw_history:
-                        chat_history_str += f"{msg['role'].capitalize()}: {msg['content']}\n"
-
-                # Extract most recent crack width from history
-                recent_crack_width = None
-                for msg in reversed(st.session_state.raw_history):
-                    match = re.search(r"(\d+\.?\d*)\s*mm", msg["content"])
-                    if match and "crack" in msg["content"].lower():
-                        recent_crack_width = match.group(0)
-                        break
-                print("Recent Crack Width from History:", recent_crack_width)
-
-                # Debug: Print chat history and session state
-                print("Chat History from Memory:", chat_history_str)
-                print("Session State History:", st.session_state.chat_history)
-                print("Raw History:", st.session_state.raw_history)
-                print("Current Last Pathology:", st.session_state.last_pathology)
-
-                # Manually format the full prompt with retrieved Eurocode text
-                full_prompt = f"""
-You are Aigis, an AI expert in structural engineering and Eurocode standards. Your role is to provide accurate, concise, and detailed answers about structural pathologies (e.g., corrosion, cracks, spalling) and Eurocode-based repair techniques. Use the following context, retrieved Eurocode text, and pathology detection results to inform your responses. For questions referring to "that crack" or "this crack," prioritize the most recent crack width mentioned in the conversation history (e.g., "0.3 mm") by searching for numerical values followed by "mm" in user messages. If the question uses terms like "this" or "the pathology" and follows a provided pathology, use the last provided pathology ({st.session_state.last_pathology}). Only use the detected pathology ({pathology_summary}) when explicitly requested (e.g., "What about the detected crack?") or if no recent crack width is mentioned and the question clearly refers to the detected pathology (e.g., "Describe the detected crack"). If the conversation history is empty or no specific crack width or pathology is mentioned, and the question is ambiguous, ask for clarification. If the question is unrelated, politely redirect to relevant topics. For repair method questions, provide multiple detailed methods tailored to the crack width:
-- For cracks ≤0.3 mm, include:
-  - Preparation steps (e.g., cleaning with compressed air or water).
-  - Materials (e.g., low-viscosity epoxy like Sikadur-52, polyurethane sealants like SikaSeal, polymer-modified mortar like Sika MonoTop).
-  - Application techniques (e.g., injection ports, spatula application).
-  - Curing details (e.g., 24–48 hours at 20°C for epoxy).
-  - Monitoring protocols (e.g., crack gauges every 6–12 months, visual inspections after seismic activity or freeze-thaw cycles).
-  - Considerations for the crack’s cause (e.g., shrinkage, thermal effects, loading, assessed via non-destructive testing like ultrasonic pulse velocity or core sampling) and exposure class (e.g., XC1 allows 0.3 mm, XD/XS require 0.2 mm per Eurocode 2 Annex J).
-- For cracks >0.3 mm, include:
-  - Preparation steps (e.g., cleaning, routing the crack).
-  - Materials (e.g., high-strength epoxy like Sikadur-55 SLV, cementitious grout, polyurethane sealants like Sikaflex, protective coatings like SikaGard).
-  - Application techniques (e.g., injection, routing and sealing, stitching with metal staples).
-  - Curing details (e.g., 24–48 hours at 20°C for epoxy, 7 days for grout).
-  - Monitoring protocols (e.g., crack gauges every 3–6 months, inspections after seismic or heavy loading events).
-  - Considerations for the crack’s cause and exposure class (XD/XS require stricter measures due to chloride/moisture exposure):
-
-**Context**: {context}
-
-**Retrieved Eurocode Text**: {retrieved_text}
-
-**Detected Pathologies**: {pathology_summary}
-
-**Last Provided Pathology**: {st.session_state.last_pathology}
-
-**Recent Crack Width from History**: {recent_crack_width}
-
-**Conversation History**:
-{chat_history_str}
-
-**User Question**: {user_question}
-
-**Response**: Provide a clear, professional, and detailed answer related to structural engineering or Eurocode standards. If the user refers to "that crack" or "this crack," use the most recent crack width from the history ({recent_crack_width}). If the user refers to "this" or "the pathology" or explicitly asks to describe the detected pathology, use the last provided pathology or detected pathology as appropriate. If the question is ambiguous and no prior crack width or pathology is mentioned, ask for clarification. Ensure answers align with Eurocode 2 (EN 1992-1-1) for crack-related queries, including specific repair techniques, preparation steps, material examples, curing details, monitoring protocols, and recommendations for assessing the crack’s cause and exposure conditions.
-                """
-
-                # Debug: Print full prompt
-                print("Full Prompt:", full_prompt)
-
-                # Call LLMChain with a single input key
-                response = st.session_state.conversation.invoke({"full_prompt": full_prompt})["text"]
-                # Save conversation to memory and raw history
-                st.session_state.memory.save_context(
-                    {"input": user_question},
-                    {"output": response}
-                )
-                st.session_state.raw_history.append({"role": "assistant", "content": response})
-
-                # Debug: Print memory state after saving
-                print("Memory After Saving:", st.session_state.memory.load_memory_variables({})["chat_history"])
-
-                # Add assistant response to chat history
-                st.session_state.chat_history.append({"role": "assistant", "content": response})
-                with st.chat_message("assistant"):
-                    st.markdown(f"**Aigis:** {response}")
-            except Exception as e:
-                st.error(f"Error communicating with Aigis AI: {str(e)}")
 
 # Sidebar and footer branding for Aigis AI
 st.sidebar.title("Aigis AI")
