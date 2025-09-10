@@ -228,16 +228,12 @@ def normalize_to_2d_map(sv_entry, sel_idx, num_classes_guess):
     return sv2d
 
 def overlay_shap_on_image(image_pil, shap_map_2d, alpha=0.6):
-    """
-    Overlay SHAP heatmap on top of the original image.
-    shap_map_2d must be [H, W] (2D).
-    """
     m = shap_map_2d - np.min(shap_map_2d)
     denom = np.max(m) + 1e-8
-    m = (m / denom) * 255.0
-    m = np.clip(m, 0, 255).astype(np.uint8)  # 2D
+    m = (m / denom) ** 0.5  # <- gamma correction (emphasize smaller values)
+    m = (m * 255.0).astype(np.uint8)
 
-    heat = cv2.applyColorMap(m, cv2.COLORMAP_JET)  # BGR
+    heat = cv2.applyColorMap(m,cv2.COLORMAP_TURBO)
     heat = cv2.cvtColor(heat, cv2.COLOR_BGR2RGB)
 
     image_resized = image_pil.resize((heat.shape[1], heat.shape[0]))
@@ -374,7 +370,7 @@ if uploaded_file is not None:
 
             with st.expander("What am I looking at?"):
                 st.markdown("""
-- **Warm colors** (yellow/red) mark pixels that **increase** evidence toward the selected class.
+- **Warm colors** (yellow/green/red) mark pixels that **increase** evidence toward the selected class.
 - We show the **magnitude** of SHAP values for stability across classes.
 - Use the selector above to compare explanations for other classes.
                 """)
