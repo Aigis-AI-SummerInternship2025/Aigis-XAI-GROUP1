@@ -14,13 +14,21 @@ from langchain.prompts import PromptTemplate
 from dotenv import load_dotenv
 import re
 
+# --- NEW: explainability imports ---
+import shap
+import matplotlib.pyplot as plt  # (not used for plotting in UI, but SHAP may import pyplot)
+import io
+from datetime import datetime
+
 load_dotenv()
 
 # Load the model
 model = load_model('agis0001.keras')
 
-# Class labels
+# Class labels (must match model output order)
 target_names = ['Corrosion', 'Crack', 'normal structure', 'Spalling Concrete']
+# Keep a class_names alias (used later) mapped to target_names to avoid NameError
+class_names = target_names
 
 # Initialize OpenAI client and embeddings
 llm = ChatOpenAI(openai_api_key=os.getenv("OPENAI_API_KEY"), model_name="gpt-4o")
@@ -80,14 +88,13 @@ st.write("**Aigis** is a cutting-edge AI solution dedicated to identifying and a
 # File uploader for image input
 uploaded_file = st.sidebar.file_uploader("Upload an image of a structure", type=["jpg", "jpeg", "png"])
 
-# Function to preprocess image for the model
+# -------- Utils --------
 def preprocess_image(image, target_size=(224, 224)):
     img_array = np.array(image)
     img_resized = cv2.resize(img_array, target_size) / 255.0
     img_array = np.expand_dims(img_resized, axis=0)  # Add batch dimension
     return img_array
 
-# Function to annotate image with detected pathologies
 def annotate_image(image, predictions, threshold=0.5):
     img = Image.open(image).convert("RGB")
     draw = ImageDraw.Draw(img)
@@ -101,11 +108,10 @@ def annotate_image(image, predictions, threshold=0.5):
             draw.rectangle([10, y_offset, 200, y_offset + 20], fill="red")
             draw.text((15, y_offset + 2), label, fill="white", font=font)
             y_offset += 30
-            detected[target_names[i]] = prob
+            detected[target_names[i]] = float(prob)
 
     return img, detected
 
-# Function to calculate crack dimensions
 def calculate_crack_dimensions(image):
     gray = cv2.cvtColor(np.array(image), cv2.COLOR_RGB2GRAY)
     edges = cv2.Canny(gray, 100, 200)
@@ -114,8 +120,8 @@ def calculate_crack_dimensions(image):
     if contours:
         largest_contour = max(contours, key=cv2.contourArea)
         x, y, w, h = cv2.boundingRect(largest_contour)
-        length = max(w, h) / 10  # Convert to mm
-        width = min(w, h) / 10   # Convert to mm
+        length = max(w, h) / 10  # Convert to mm (placeholder scale)
+        width = min(w, h) / 10   # Convert to mm (placeholder scale)
         return length, width, largest_contour
     else:
         return 0, 0, None
@@ -129,7 +135,6 @@ def eurocode_diagnosis(crack_width):
     else:
         return "Severe crack - Immediate repair required."
 
-# Function to generate pathology summary
 def generate_pathology_summary(pathologies):
     if not pathologies:
         return "No pathologies detected."
@@ -143,6 +148,107 @@ def generate_pathology_summary(pathologies):
                 f"  - Diagnosis: {data['diagnosis']}\n"
             )
     return summary
+
+# ---- SHAP helpers ----
+@st.cache_resource
+def build_shap_explainer(keras_model, background_batch):
+    """
+    Build a SHAP GradientExplainer for TF2 Keras models.
+    background_batch: numpy array [N, H, W, C] normalized like model input.
+    """
+    explainer = shap.GradientExplainer(keras_model, background_batch)
+    return explainer
+
+def make_background(image_np, copies=8, blur_ks=11):
+    """
+    Create a small background dataset from blurred/noisy variants of the uploaded image.
+    Keeps SHAP fast and self-contained.
+    """
+    base = image_np.copy()[0]  # [H, W, C], normalized
+    H, W, C = base.shape
+    bg = []
+    for _ in range(copies):
+        arr = (base * 255).astype(np.uint8)
+        arr = cv2.GaussianBlur(arr, (blur_ks, blur_ks), 0)
+        noise = np.random.normal(0, 5, arr.shape).astype(np.int16)
+        arr = np.clip(arr.astype(np.int16) + noise, 0, 255).astype(np.uint8)
+        arr = arr.astype(np.float32) / 255.0
+        bg.append(arr)
+    bg = np.stack(bg, axis=0)
+    return bg
+
+def compute_shap_values(explainer, x_batch):
+    """
+    Returns shap_values for each class as a list (len = num_classes) with arrays
+    shaped like [1, H, W, C] or a single array shaped like [1, H, W, C] or [1, H, W, C, K].
+    """
+    sv = explainer.shap_values(x_batch)
+    if isinstance(sv, (list, tuple)):
+        shap_values = list(sv)  # per-class list (common case)
+    else:
+        shap_values = [sv]      # single array -> wrap
+    return shap_values
+
+def normalize_to_2d_map(sv_entry, sel_idx, num_classes_guess):
+    """
+    Normalize a SHAP entry to a 2D [H, W] map for colormap application.
+    Handles shapes:
+      - [1, H, W, C]               -> mean over channels -> [H, W]
+      - [1, H, W, C, K]            -> pick class sel_idx -> [H, W, C] -> mean -> [H, W]
+      - [H, W, C]                  -> mean over channels -> [H, W]
+      - [H, W, C, K]               -> pick class sel_idx -> [H, W, C] -> mean -> [H, W]
+    """
+    sv_arr = np.array(sv_entry)
+
+    # If it's a list/tuple (some SHAP versions), take first element
+    if isinstance(sv_entry, (list, tuple)):
+        sv_arr = np.array(sv_entry[0])
+
+    # Remove batch dim if present
+    if sv_arr.ndim >= 4 and sv_arr.shape[0] == 1:
+        sv_arr = sv_arr[0]  # drop batch -> now [H, W, C] or [H, W, C, K]
+
+    # If last dim looks like class dimension, pick the selected class
+    if sv_arr.ndim == 4 and (sv_arr.shape[-1] == num_classes_guess):
+        sv_arr = sv_arr[..., sel_idx]  # -> [H, W, C]
+
+    # If still 4D for some reason (e.g., [H, W, K, C]), try alternate interpretation
+    if sv_arr.ndim == 4 and sv_arr.shape[-2] == num_classes_guess:
+        sv_arr = sv_arr[..., sel_idx, :]  # -> [H, W, C]
+
+    # Collapse channels to 2D
+    if sv_arr.ndim == 3:
+        # [H, W, C] -> take magnitude then mean across channels
+        sv2d = np.mean(np.abs(sv_arr), axis=-1)
+    elif sv_arr.ndim == 2:
+        sv2d = np.abs(sv_arr)
+    else:
+        raise ValueError(f"Unexpected SHAP shape: {sv_arr.shape}")
+
+    return sv2d
+
+def overlay_shap_on_image(image_pil, shap_map_2d, alpha=0.6):
+    """
+    Overlay SHAP heatmap on top of the original image.
+    shap_map_2d must be [H, W] (2D).
+    """
+    m = shap_map_2d - np.min(shap_map_2d)
+    denom = np.max(m) + 1e-8
+    m = (m / denom) * 255.0
+    m = np.clip(m, 0, 255).astype(np.uint8)  # 2D
+
+    heat = cv2.applyColorMap(m, cv2.COLORMAP_JET)  # BGR
+    heat = cv2.cvtColor(heat, cv2.COLOR_BGR2RGB)
+
+    image_resized = image_pil.resize((heat.shape[1], heat.shape[0]))
+    blended = (alpha * np.array(heat) + (1 - alpha) * np.array(image_resized)).astype(np.uint8)
+    return Image.fromarray(blended)
+
+def save_pil_to_bytes(pil_img, fmt="PNG"):
+    buf = io.BytesIO()
+    pil_img.save(buf, format=fmt)
+    buf.seek(0)
+    return buf
 
 # Sync memory with session state history at the start
 if 'chat_history' not in st.session_state:
@@ -159,7 +265,7 @@ for msg in st.session_state.chat_history:
     elif msg["role"] == "assistant" and msg["content"] not in [m.content for m in st.session_state.memory.load_memory_variables({})["chat_history"] if m.type == "ai"]:
         st.session_state.memory.save_context({"input": ""}, {"output": msg["content"]})
 
-# Debug: Print initial memory state
+# Debug prints (console)
 print("Initial Memory State:", st.session_state.memory.load_memory_variables({})["chat_history"])
 print("Initial Session State History:", st.session_state.chat_history)
 print("Initial Raw History:", st.session_state.raw_history)
@@ -167,7 +273,7 @@ print("Last Pathology:", st.session_state.last_pathology)
 
 if uploaded_file is not None:
     # Display uploaded image
-    image = Image.open(uploaded_file)
+    image = Image.open(uploaded_file).convert("RGB")
     st.image(image, caption='Uploaded Image', use_column_width=True)
 
     st.markdown("**Processing the image...**")
@@ -176,7 +282,10 @@ if uploaded_file is not None:
 
     # Preprocess the image and predict pathologies
     image_array = preprocess_image(image)
-    predictions = model.predict(image_array)[0]
+    predictions = model.predict(image_array, verbose=0)[0]  # shape: [num_classes]
+    pred_idx = int(np.argmax(predictions))
+    pred_label = target_names[pred_idx]
+    pred_conf = float(predictions[pred_idx])
 
     # Annotate image with all detected pathologies
     annotated_image, pathologies_detected_raw = annotate_image(uploaded_file, predictions)
@@ -185,15 +294,15 @@ if uploaded_file is not None:
     pathologies_metadata = {}
     if pathologies_detected_raw:
         for pathology, prob in pathologies_detected_raw.items():
-            pathology_data = {"confidence": prob}
+            pathology_data = {"confidence": float(prob)}
             if pathology == "Crack":
                 crack_length, crack_width, largest_contour = calculate_crack_dimensions(image)
-                pathology_data["dimensions"] = {"length": crack_length, "width": crack_width}
+                pathology_data["dimensions"] = {"length": float(crack_length), "width": float(crack_width)}
                 pathology_data["diagnosis"] = eurocode_diagnosis(crack_width)
             pathologies_metadata[pathology] = pathology_data
 
     # Update last_pathology with detected pathology only if no user-provided pathology exists
-    if st.session_state.last_pathology is None or not re.search(r"\d+\.?\d* mm", st.session_state.last_pathology):
+    if st.session_state.last_pathology is None or not re.search(r"\d+\.?\d* mm", st.session_state.last_pathology or ""):
         st.session_state.last_pathology = generate_pathology_summary(pathologies_metadata)
     print("Updated Last Pathology:", st.session_state.last_pathology)
 
@@ -218,7 +327,61 @@ if uploaded_file is not None:
         st.write("No pathologies detected.")
         st.markdown('</div>', unsafe_allow_html=True)
 
-    # Chatbox section with LangChain
+    # ---------- Explainability (SHAP) ----------
+    st.markdown("---")
+    st.subheader("🧠 Explainability")
+    st.caption("Visual explanation shows which pixels most influenced the model’s decision.")
+    try:
+        with st.spinner("Computing SHAP explanations..."):
+            # Background for explainer
+            bg = make_background(image_array, copies=8, blur_ks=11)
+            explainer = build_shap_explainer(model, bg)
+            shap_values = compute_shap_values(explainer, image_array)  # list per class OR single array
+
+            # If SHAP returned a single entry for all classes, replicate to len(target_names)
+            if len(shap_values) == 1 and len(predictions) > 1:
+                shap_values = shap_values * len(predictions)
+
+            # UI to select class
+            class_choice = st.selectbox(
+                "Select class to visualize",
+                options=[f"{i}: {name} ({predictions[i]:.2f})" for i, name in enumerate(target_names)],
+                index=pred_idx if 0 <= pred_idx < len(target_names) else 0
+            )
+            sel_idx = int(class_choice.split(":")[0])
+
+            # Bound-check in case shap_values shorter than target_names
+            if sel_idx >= len(shap_values):
+                st.warning("Selected class has no SHAP map from the explainer. Showing top predicted class instead.")
+                sel_idx = min(int(np.argmax(predictions)), len(shap_values) - 1)
+
+            # Normalize selected SHAP entry to 2D map
+            num_classes_guess = len(target_names)
+            sv2d = normalize_to_2d_map(shap_values[sel_idx], sel_idx, num_classes_guess)
+
+            # Overlay SHAP heatmap
+            overlay = overlay_shap_on_image(image, sv2d, alpha=0.55)
+            st.image(overlay, caption="SHAP Explanation")
+
+            # Download overlay
+            buf = save_pil_to_bytes(overlay, fmt="PNG")
+            st.download_button(
+                "Download SHAP overlay (PNG)",
+                data=buf,
+                file_name=f"shap_overlay_{target_names[sel_idx].replace(' ', '_').lower()}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png",
+                mime="image/png"
+            )
+
+            with st.expander("What am I looking at?"):
+                st.markdown("""
+- **Warm colors** (yellow/red) mark pixels that **increase** evidence toward the selected class.
+- We show the **magnitude** of SHAP values for stability across classes.
+- Use the selector above to compare explanations for other classes.
+                """)
+    except Exception as e:
+        st.error(f"SHAP explanation failed: {e}")
+
+    # ---------- Chatbox section with LangChain ----------
     st.markdown("---")
     st.subheader("💬 Chat with Aigis (Eurocode Expert)")
     st.write("Ask about the detected pathologies or Eurocode standards.")

@@ -6,24 +6,39 @@ import tensorflow as tf
 import cv2
 import time
 from tensorflow.keras.models import load_model
-from langchain_openai import ChatOpenAI
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain.chains import LLMChain
+from langchain_community.vectorstores import FAISS
 from langchain.memory import ConversationBufferMemory
 from langchain.prompts import PromptTemplate
 from dotenv import load_dotenv
 import re
+import shap
+import matplotlib.pyplot as plt
+from tensorflow.keras.models import Model
+
 load_dotenv()
-# Load the model
+
+# Load and build the model globally
 model = load_model('agis0001.keras')
+dummy_input = np.zeros((1, 224, 224, 3), dtype=np.float32)
+_ = model.predict(dummy_input)  # Initial build
+print("Model input shape after initial build:", model.input_shape)
+
+# Extract the last convolutional layer output for SHAP
+resnet_layer = model.get_layer('resnet50')
+shap_model = Model(inputs=model.input, outputs=resnet_layer.output)
+print("SHAP model output shape:", shap_model.output_shape)
 
 # Class labels
 target_names = ['Corrosion', 'Crack', 'normal structure', 'Spalling Concrete']
 
-# Initialize OpenAI client for LangChain
-llm = ChatOpenAI(
-    openai_api_key=os.getenv("OPENAI_API_KEY"),
-    model_name="gpt-4o"
-)
+# Initialize OpenAI client and embeddings
+llm = ChatOpenAI(openai_api_key=os.getenv("OPENAI_API_KEY"), model_name="gpt-4o")
+embeddings = OpenAIEmbeddings(api_key=os.getenv("OPENAI_API_KEY"))
+
+# Load the vector store
+vectorstore = FAISS.load_local("vector_db", embeddings, allow_dangerous_deserialization=True)
 
 # Define a custom prompt template for LangChain with a single input variable
 prompt_template = """
@@ -48,6 +63,8 @@ if 'raw_history' not in st.session_state:
     st.session_state.raw_history = []
 if 'last_pathology' not in st.session_state:
     st.session_state.last_pathology = None
+if 'shap_explainer' not in st.session_state:
+    st.session_state.shap_explainer = None
 
 # Streamlit page settings with custom theme
 st.set_page_config(
@@ -60,35 +77,14 @@ st.set_page_config(
 # Custom CSS for styling
 st.markdown("""
     <style>
-        .main {
-            background-color: #000000;
-            padding: 20px;
-        }
-        .title {
-            color: #69fc73;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-        .caption {
-            font-size: 20px;
-            color: #de7a7a;
-        }
-        .highlight {
-            font-weight: bold;
-        }
-        .results-box {
-            background-color: #1317fb;
-            border-radius: 10px;
-            padding: 15px;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-            margin-top: 20px;
-        }
-        .pathology-box {
-            margin-top: 15px;
-            border: 2px solid gold;
-            padding: 10px;
-            border-radius: 5px;
-        }
+        .main { background-color: #000000; padding: 20px; }
+        .title { color: #69fc73; font-family: Arial, sans-serif; text-align: center; }
+        .caption { font-size: 20px; color: #de7a7a; }
+        .highlight { font-weight: bold; }
+        .results-box { background-color: #1317fb; border-radius: 10px; padding: 15px; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); margin-top: 20px; }
+        .pathology-box { margin-top: 15px; border: 2px solid gold; padding: 10px; border-radius: 5px; }
+        .explanation-box { background-color: #1a1aff; border-radius: 10px; padding: 10px; margin-top: 10px; }
+        .heatmap-box { margin-top: 15px; border: 2px solid #00ff00; padding: 10px; border-radius: 5px; }
     </style>
 """, unsafe_allow_html=True)
 
@@ -163,6 +159,45 @@ def generate_pathology_summary(pathologies):
             )
     return summary
 
+# Function to initialize and get SHAP explanation
+def get_shap_explanation(image_array):
+    if st.session_state.shap_explainer is None:
+        # Use normalized sample images to match model input
+        sample_images = np.random.random((10, 224, 224, 3))  # [0, 1] range
+        try:
+            st.session_state.shap_explainer = shap.DeepExplainer((model.input, shap_model.output), sample_images)
+            print("SHAP Explainer initialized successfully. Output shape:", shap_model.output_shape)
+        except Exception as e:
+            print(f"SHAP initialization failed: {type(e).__name__} - {str(e)}")
+            return None, None
+    try:
+        shap_values = st.session_state.shap_explainer.shap_values(image_array)
+        print("SHAP Values Shape:", np.array(shap_values).shape if shap_values is not None else "None")
+        return shap_values, image_array[0]
+    except Exception as e:
+        print(f"SHAP computation failed: {type(e).__name__} - {str(e)}")
+        return None, None
+
+# Function to create SHAP heatmap with improved visualization and upsampling
+def create_shap_heatmap(shap_values, image):
+    if shap_values is None:
+        return None
+    fig, ax = plt.subplots(figsize=(10, 10))  # Larger figure for clarity
+    if isinstance(shap_values, list) and len(shap_values) == len(target_names):
+        # Upsample SHAP values from (7, 7, 2048) to (224, 224) for visualization
+        upsampled_shap = []
+        for class_vals in shap_values:
+            # Average over the 2048 channels and upsample
+            mean_shap = np.mean(class_vals, axis=2)  # Shape: (7, 7)
+            upsampled = cv2.resize(mean_shap, (224, 224), interpolation=cv2.INTER_LINEAR)
+            upsampled_shap.append(upsampled[np.newaxis, :, :])
+        shap.image_plot(upsampled_shap, -image[np.newaxis, :, :, :], ax=ax, cmap='RdBu', show=False)
+    else:
+        ax.text(0.5, 0.5, "Invalid SHAP values format", ha='center', va='center')
+        ax.axis('off')
+    plt.tight_layout()
+    return fig
+
 # Sync memory with session state history at the start
 if 'chat_history' not in st.session_state:
     st.session_state.chat_history = []
@@ -219,7 +254,7 @@ if uploaded_file is not None:
     # Display annotated image
     st.image(annotated_image, caption="Detected Pathologies", use_column_width=True)
 
-    # Display pathology details
+    # Display pathology details and SHAP analysis
     if pathologies_metadata:
         st.markdown('<div class="results-box">', unsafe_allow_html=True)
         st.markdown("### Detected Pathologies:")
@@ -231,6 +266,38 @@ if uploaded_file is not None:
                          f"Width {data['dimensions']['width']:.2f} mm")
                 st.markdown(f"Diagnosis: **{data['diagnosis']}**")
             st.markdown('</div>', unsafe_allow_html=True)
+
+        # SHAP explainability
+        shap_values, base_image = get_shap_explanation(image_array)
+        if shap_values is not None:
+            # Create and display SHAP heatmap
+            shap_heatmap = create_shap_heatmap(shap_values, base_image)
+            if shap_heatmap:
+                st.markdown('<div class="heatmap-box">', unsafe_allow_html=True)
+                st.markdown("### SHAP Heatmap (Feature Importance):")
+                st.pyplot(shap_heatmap)
+                st.markdown('</div>', unsafe_allow_html=True)
+
+                # Prepare data for RAG-based explanation
+                top_pathology = max(pathologies_metadata.items(), key=lambda x: x[1]['confidence'])[0]
+                shap_contribution = np.mean(np.abs(shap_values[0])) if isinstance(shap_values, list) else np.mean(np.abs(shap_values))
+                explanation_prompt = f"""
+You are Aigis, an AI expert in structural engineering and Eurocode standards. Provide a natural-language explanation of why the model predicted '{top_pathology}' with a confidence of {pathologies_metadata[top_pathology]['confidence']:.2f}. Use the following context and retrieved Eurocode text to inform your response. Highlight how SHAP analysis (with an average contribution of {shap_contribution:.4f}) indicates the key features influencing this prediction.
+
+**Context**: You are a Eurocode expert assisting with pathology detection.
+
+**Retrieved Eurocode Text**: {vectorstore.similarity_search(f"Explain {top_pathology} prediction", k=3)[0].page_content}
+
+**Response**: Provide a clear, professional explanation linking the SHAP analysis to the prediction, aligned with Eurocode 2 (EN 1992-1-1) standards.
+                """
+                with st.spinner("Generating explanation..."):
+                    explanation_response = st.session_state.conversation.invoke({"full_prompt": explanation_prompt})["text"]
+                st.markdown('<div class="explanation-box">', unsafe_allow_html=True)
+                st.markdown("### Explanation of Prediction:")
+                st.write(explanation_response)
+                st.markdown('</div>', unsafe_allow_html=True)
+        else:
+            st.warning("SHAP analysis failed. Check console for details.")
         st.markdown('</div>', unsafe_allow_html=True)
     else:
         st.markdown('<div class="results-box">', unsafe_allow_html=True)
@@ -248,6 +315,8 @@ if uploaded_file is not None:
         st.session_state.raw_history = []
         st.session_state.memory.clear()
         st.session_state.last_pathology = None
+        if 'shap_explainer' in st.session_state:
+            st.session_state.shap_explainer = None
         st.rerun()
 
     # Initialize context
@@ -284,6 +353,10 @@ if uploaded_file is not None:
             st.session_state.last_pathology = user_question
             print("Updated Last Pathology from User Question:", st.session_state.last_pathology)
 
+        # Retrieve relevant documents from vector store
+        retrieved_docs = vectorstore.similarity_search(user_question, k=3)  # Retrieve top 3 relevant chunks
+        retrieved_text = "\n".join([doc.page_content for doc in retrieved_docs])
+
         # Get response from LangChain
         with st.spinner("Thinking..."):
             try:
@@ -318,9 +391,9 @@ if uploaded_file is not None:
                 print("Raw History:", st.session_state.raw_history)
                 print("Current Last Pathology:", st.session_state.last_pathology)
 
-                # Manually format the full prompt
+                # Manually format the full prompt with retrieved Eurocode text
                 full_prompt = f"""
-You are Aigis, an AI expert in structural engineering and Eurocode standards. Your role is to provide accurate, concise, and detailed answers about structural pathologies (e.g., corrosion, cracks, spalling) and Eurocode-based repair techniques. Use the following context and pathology detection results to inform your responses. For questions referring to "that crack" or "this crack," prioritize the most recent crack width mentioned in the conversation history (e.g., "0.3 mm") by searching for numerical values followed by "mm" in user messages. If the question uses terms like "this" or "the pathology" and follows a provided pathology, use the last provided pathology ({st.session_state.last_pathology}). Only use the detected pathology ({pathology_summary}) when explicitly requested (e.g., "What about the detected crack?") or if no recent crack width is mentioned and the question clearly refers to the detected pathology (e.g., "Describe the detected crack"). If the conversation history is empty or no specific crack width or pathology is mentioned, and the question is ambiguous, ask for clarification. If the question is unrelated, politely redirect to relevant topics. For repair method questions, provide multiple detailed methods tailored to the crack width:
+You are Aigis, an AI expert in structural engineering and Eurocode standards. Your role is to provide accurate, concise, and detailed answers about structural pathologies (e.g., corrosion, cracks, spalling) and Eurocode-based repair techniques. Use the following context, retrieved Eurocode text, and pathology detection results to inform your responses. For questions referring to "that crack" or "this crack," prioritize the most recent crack width mentioned in the conversation history (e.g., "0.3 mm") by searching for numerical values followed by "mm" in user messages. If the question uses terms like "this" or "the pathology" and follows a provided pathology, use the last provided pathology ({st.session_state.last_pathology}). Only use the detected pathology ({pathology_summary}) when explicitly requested (e.g., "What about the detected crack?") or if no recent crack width is mentioned and the question clearly refers to the detected pathology (e.g., "Describe the detected crack"). If the conversation history is empty or no specific crack width or pathology is mentioned, and the question is ambiguous, ask for clarification. If the question is unrelated, politely redirect to relevant topics. For repair method questions, provide multiple detailed methods tailored to the crack width:
 - For cracks ≤0.3 mm, include:
   - Preparation steps (e.g., cleaning with compressed air or water).
   - Materials (e.g., low-viscosity epoxy like Sikadur-52, polyurethane sealants like SikaSeal, polymer-modified mortar like Sika MonoTop).
@@ -337,6 +410,8 @@ You are Aigis, an AI expert in structural engineering and Eurocode standards. Yo
   - Considerations for the crack’s cause and exposure class (XD/XS require stricter measures due to chloride/moisture exposure):
 
 **Context**: {context}
+
+**Retrieved Eurocode Text**: {retrieved_text}
 
 **Detected Pathologies**: {pathology_summary}
 
@@ -357,7 +432,6 @@ You are Aigis, an AI expert in structural engineering and Eurocode standards. Yo
 
                 # Call LLMChain with a single input key
                 response = st.session_state.conversation.invoke({"full_prompt": full_prompt})["text"]
-
                 # Save conversation to memory and raw history
                 st.session_state.memory.save_context(
                     {"input": user_question},
