@@ -1,0 +1,69 @@
+[
+    {
+        "anomaly_id": "corrosion_rebar",
+        "name": "Corrosion of Reinforcement Steel",
+        "keywords": ["rust", "rebar", "corrosion", "rust stains", "spalling", "delamination"],
+        "description": "Corrosion occurs when the steel reinforcement bars within the concrete begin to rust due to loss of passivity. Rust expands, exerting pressure on the concrete, leading to cracking and spalling.",
+        "causes": ["Carbonation", "Chloride ingress", "Insufficient concrete cover", "Poor quality concrete", "Excessive moisture"],
+        "implications": ["Loss of bond between steel and concrete", "Reduction in rebar cross-section", "Reduced structural capacity", "Cosmetic damage", "Premature failure"],
+        "common_advice": [
+            "Visual documentation and monitoring.",
+            "Professional assessment by a structural engineer is often recommended.",
+            "Removal of loose concrete and rust from rebar.",
+            "Cleaning and passivation of exposed rebar.",
+            "Application of corrosion-inhibiting coatings.",
+            "Repair with suitable repair mortars (e.g., polymer-modified cementitious mortars).",
+            "Consider cathodic protection for severe cases or aggressive environments."
+        ],
+        "eurocode_relevance": ["EN 1992-1-1: Durability, Cover to Reinforcement"]
+    },
+    {
+        "anomaly_id": "cracks_concrete",
+        "name": "Cracks in Concrete/Masonry",
+        "keywords": ["crack", "cracks", "hairline crack", "structural crack", "map cracking", "diagonal crack", "flexural crack", "shear crack", "settlement crack"],
+        "description": "Cracks are linear fractures in the concrete or masonry surface. They can range from hairline (non-structural) to wide (structural) and have various patterns and causes.",
+        "causes": ["Drying shrinkage", "Thermal expansion/contraction", "Structural overloading", "Foundation settlement", "Alkali-aggregate reaction (AAR)", "Corrosion of reinforcement", "Poor curing"],
+        "implications": ["Reduced durability (water ingress)", "Aesthetic concerns", "Potential loss of structural integrity (for active/wide cracks)"],
+        "common_advice": [
+            "Determine the type and cause of the crack (active/inactive, structural/non-structural).",
+            "Monitor crack width and propagation over time (e.g., with crack gauges).",
+            "For hairline cracks: surface sealing with epoxy or polyurethane.",
+            "For structural cracks: professional assessment by a structural engineer.",
+            "Repair methods may include epoxy injection, grouting, stitching, or external strengthening (e.g., FRP laminates).",
+            "Address root causes like water ingress or settlement."
+        ],
+        "eurocode_relevance": ["EN 1990: Serviceability Limit States, EN 1992-1-1: Crack Control, EN 1996-1-1: Durability of Masonry"]
+    },
+    {
+        "anomaly_id": "spalling_concrete",
+        "name": "Spalling Concrete",
+        "keywords": ["spalling", "flake", "chip", "breaking off", "delamination", "exposed aggregate"],
+        "description": "Spalling is the breaking away of layers of concrete from a surface, often exposing aggregate or reinforcement. It's frequently a symptom of underlying issues.",
+        "causes": ["Corrosion of reinforcement (most common)", "Freeze-thaw cycles", "Fire damage", "Impact damage", "Poor quality concrete/mix design", "Alkali-aggregate reaction"],
+        "implications": ["Loss of concrete cover for reinforcement", "Exposure of reinforcement to environment", "Reduced structural capacity", "Aesthetic damage", "Water ingress"],
+        "common_advice": [
+            "Identify the root cause of spalling (e.g., corrosion, freeze-thaw).",
+            "Remove all loose, unsound concrete.",
+            "Clean and prepare the substrate and any exposed reinforcement.",
+            "Apply a suitable concrete repair mortar (e.g., polymer-modified, thixotropic).",
+            "Implement preventative measures for the root cause (e.g., corrosion inhibitors, protective coatings)."
+        ],
+        "eurocode_relevance": ["Implied through durability aspects of EN 1992-1-1"]
+    },
+    {
+        "anomaly_id": "normal_structure",
+        "name": "Normal Structure / Healthy Condition",
+        "keywords": ["normal", "no issues", "healthy", "sound", "good condition", "no anomalies"],
+        "description": "The structure appears to be in sound condition with no significant anomalies detected based on the provided information.",
+        "causes": ["Proper design", "Quality construction", "Effective maintenance"],
+        "implications": ["Structure is performing as intended", "High durability and safety"],
+        "common_advice": [
+            "Continue regular maintenance and cleaning.",
+            "Perform periodic visual inspections.",
+            "Ensure proper drainage around the structure.",
+            "Maintain protective coatings if present.",
+            "Consider professional inspections at recommended intervals (e.g., every 5-10 years for general buildings)."
+        ],
+        "eurocode_relevance": ["EN 1990: Basis of Structural Design (principles of safety and serviceability)"]
+    }
+]

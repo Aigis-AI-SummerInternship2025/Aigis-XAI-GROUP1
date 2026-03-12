@@ -1,0 +1,50 @@
+[
+    {
+        "code": "EN 1990",
+        "title": "Eurocode 0: Basis of Structural Design",
+        "sections": [
+            {
+                "id": "1990-2.1",
+                "heading": "Principles of Limit States",
+                "content": "Structures shall be designed and executed in such a way that they will, during their intended design working life, with appropriate degrees of reliability, remain fit for their intended use, considering relevant limit states (ultimate and serviceability)."
+            },
+            {
+                "id": "1990-2.2",
+                "heading": "Design Working Life",
+                "content": "Design working life is the assumed period for which a structure or part of it is to be used for its intended purpose with anticipated maintenance but without major repair being necessary. Common categories range from 10 to 100 years for buildings."
+            }
+        ]
+    },
+    {
+        "code": "EN 1992-1-1",
+        "title": "Eurocode 2: Design of Concrete Structures - Part 1-1: General Rules and Rules for Buildings",
+        "sections": [
+            {
+                "id": "1992-1-1-4.4.1.2",
+                "heading": "Nominal Cover to Reinforcement",
+                "content": "The nominal cover c_nom should be specified on the drawings. It is given by c_nom = c_min + Δc_dev. Where c_min is the minimum cover required for bond, durability, and fire resistance, and Δc_dev is an allowance for deviation."
+            },
+            {
+                "id": "1992-1-1-4.4.1.3",
+                "heading": "Minimum Cover for Durability (c_min,dur)",
+                "content": "The minimum cover for durability depends on the exposure class and the structural class. For example, for exposure class XC1 (dry or permanently wet), c_min,dur is 15 mm, while for XC4 (cyclic wet and dry), it might be 25 mm."
+            },
+            {
+                "id": "1992-1-1-7.3.1",
+                "heading": "Crack Control",
+                "content": "Cracking of concrete shall be limited to an extent that will not impair the proper functioning or durability of the structure or cause its appearance to be unacceptable. Recommended maximum crack widths for different exposure classes are provided (e.g., 0.3 mm for XC1, 0.2 mm for XC4)."
+            }
+        ]
+    },
+    {
+        "code": "EN 1996-1-1",
+        "title": "Eurocode 6: Design of Masonry Structures - Part 1-1: General Rules for Reinforced and Unreinforced Masonry Structures",
+        "sections": [
+            {
+                "id": "1996-1-1-4.3",
+                "heading": "Durability",
+                "content": "Masonry structures should be designed and constructed to have adequate durability taking into account the environment in which they are located and the required design working life of the structure. Factors such as frost, sulfates, and chlorides should be considered."
+            }
+        ]
+    }
+]
