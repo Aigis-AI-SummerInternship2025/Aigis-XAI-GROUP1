@@ -18,7 +18,7 @@ Il permet de poser des questions techniques et d’obtenir des réponses précis
 
 ## Fonctionnalités principales
 
-- Ajouter, gérer et analyser des conversations
+- Ajouter, gérer,chercher et analyser des conversations
 - Poser des questions techniques sur les structures et bâtiments
 - Analyser des images liées aux projets
 - Organiser les connaissances dans des bases dédiées
